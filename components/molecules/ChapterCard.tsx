@@ -4,14 +4,15 @@ import { useAuthContext } from '@/contexts/AuthContext';
 import { Chapter, ChapterEntry, User } from '@/models';
 import { useAppDispatch } from '@/redux/store';
 import notify from '@/utils/notify';
-import { Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import Image from '../atoms/Image';
 
 type Props = PressableProps & {
   isLoading: boolean;
   chapter: Chapter;
-  onReadChange?: (value: boolean) => void;
   updating?: boolean;
-  onUpdatingChange?: (value: boolean) => void;
+  onReadChange?: (value: boolean) => void;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -19,14 +20,17 @@ export default function ChapterCard({
   isLoading,
   chapter,
   onReadChange = () => { },
-  updating = false,
-  onUpdatingChange = () => { },
   style,
   ...props
 }: Props) {
   const dispatch = useAppDispatch();
   const { isOffline } = useAppContext();
   const { user } = useAuthContext();
+  const [updating, setUpdating] = useState(props.updating ?? false);
+
+  useEffect(() => {
+    setUpdating(props.updating ?? false);
+  }, [props.updating]);
 
   const updateChapterEntry = async (add: boolean) => {
     if (!user) return;
@@ -57,16 +61,25 @@ export default function ChapterCard({
     >
       <Image
         source={{ uri: chapter.cover ?? undefined }}
+        placeholder={`Ch. ${chapter.number}`}
         style={styles.cover}
       />
 
-      <View style={{ flex: 1, margin: 10 }}>
+      <View style={{ flex: 1, gap: 3 }}>
         <Text style={styles.number}>
           Chapitre {chapter.number}
         </Text>
 
         <Text style={styles.title}>
-          {chapter.title}
+          {chapter.title?.trim() || `Chapitre ${chapter.number}`}
+        </Text>
+
+        <Text style={styles.infos}>
+          {chapter.publishedDate?.toLocaleDateString('fr-FR', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          })}
         </Text>
       </View>
 
@@ -75,16 +88,13 @@ export default function ChapterCard({
           value={!!chapter['chapter-entry']}
           onValueChange={(value) => {
             onReadChange(value);
-            onUpdatingChange(true);
+            setUpdating(true);
 
             updateChapterEntry(value)
               .catch((err) => notify.error('chapter_entry_update', err))
-              .finally(() => onUpdatingChange(false));
+              .finally(() => setUpdating(false));
           }}
           loading={updating}
-          style={{
-            marginRight: 10,
-          }}
         />
       ) : null}
     </Pressable>
@@ -94,19 +104,34 @@ export default function ChapterCard({
 const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 4,
+    backgroundColor: '#F9FAFB',
+    borderColor: '#F3F4F6',
+    borderRadius: 14,
+    borderWidth: 1,
     flexDirection: 'row',
-    overflow: 'hidden',
+    gap: 14,
+    padding: 12,
   },
   cover: {
-    width: 60,
+    width: 64,
     aspectRatio: 2 / 3,
-    backgroundColor: '#ccc',
+    backgroundColor: '#E5E7EB',
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   number: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    color: '#d40e0e',
+    fontSize: 12,
+    fontWeight: '700',
   },
-  title: {},
+  title: {
+    color: '#111827',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  infos: {
+    color: '#6B7280',
+    fontSize: 12,
+    marginTop: 2,
+  },
 });

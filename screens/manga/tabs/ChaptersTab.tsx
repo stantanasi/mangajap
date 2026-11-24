@@ -127,7 +127,6 @@ export default function ChaptersTab({ isLoading, manga, style }: Props) {
               }
             }}
             updating={updating[item.id]}
-            onUpdatingChange={(value) => setUpdating((prev) => ({ ...prev, [item.id]: value }))}
             onPress={() => setSelectedChapterId(item.id)}
             style={{
               marginHorizontal: 16,
