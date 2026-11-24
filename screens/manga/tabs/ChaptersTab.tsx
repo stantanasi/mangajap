@@ -125,7 +125,10 @@ export default function ChaptersTab({ isLoading, manga, style }: Props) {
               }
             }}
             updating={updating[item.id]}
-            onPress={() => setSelectedChapterId(item.id)}
+            onPress={() => router.navigate({
+              pathname: '/manga/[mangaId]/chapter/[chapterId]',
+              params: { mangaId: manga.id, chapterId: item.id },
+            })}
             style={{
               marginHorizontal: 16,
             }}

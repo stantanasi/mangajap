@@ -339,6 +339,10 @@ export default function VolumeScreen(props: Props) {
               isLoading={isLoading}
               chapter={chapter}
               updating={updatingChapterIds[chapter.id]}
+              onPress={() => router.navigate({
+                pathname: '/manga/[mangaId]/chapter/[chapterId]',
+                params: { mangaId: props.mangaId, chapterId: chapter.id },
+              })}
             />
           ))}
 
