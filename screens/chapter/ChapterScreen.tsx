@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useChapter } from './hooks/useChapter';
 
 type Props = {
+  mangaId: string;
   chapterId: string;
 };
 
