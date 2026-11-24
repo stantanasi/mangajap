@@ -12,6 +12,7 @@ export interface IChapter {
   overview: string;
   publishedDate: Date | null;
   cover: string | null;
+  rating: number | null;
   createdAt: Date;
   updatedAt: Date;
 
@@ -37,6 +38,8 @@ export const ChapterSchema = new Schema<IChapter>({
     },
 
     cover: {},
+
+    rating: {},
 
     createdAt: {
       type: Date,
