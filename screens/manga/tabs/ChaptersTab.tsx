@@ -98,7 +98,10 @@ export default function ChaptersTab({ isLoading, manga, style }: Props) {
             onChapterUpdatingChange={(id, value) => setUpdating((prev) => ({ ...prev, [id]: value }))}
             expanded={expandedVolumes[volume.id]}
             onExpandedChange={() => setExpandedVolumes((prev) => ({ ...prev, [volume.id]: !prev[volume.id] }))}
-            onPress={() => setSelectedVolumeId(volume.id)}
+            onPress={() => router.navigate({
+              pathname: '/manga/[mangaId]/volume/[volumeId]',
+              params: { mangaId: manga.id, volumeId: volume.id },
+            })}
             style={{
               marginTop: 5,
               marginHorizontal: 16,
