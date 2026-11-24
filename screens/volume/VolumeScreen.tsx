@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useVolume } from './hooks/useVolume';
 
 type Props = {
+  mangaId: string;
   volumeId: string;
 };
 
