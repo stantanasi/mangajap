@@ -15,6 +15,7 @@ export interface IVolume {
   chapterCount: number;
   startChapter: number | null;
   endChapter: number | null;
+  rating: number | null;
   createdAt: Date;
   updatedAt: Date;
 
@@ -46,6 +47,8 @@ export const VolumeSchema = new Schema<IVolume>({
     startChapter: {},
 
     endChapter: {},
+
+    rating: {},
 
     createdAt: {
       type: Date,
