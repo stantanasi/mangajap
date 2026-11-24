@@ -7,7 +7,6 @@ import { useAuthContext } from '@/contexts/AuthContext';
 import { Chapter, Manga, Volume } from '@/models';
 import ChapterModal from '@/screens/manga/modals/ChapterModal';
 import MarkPreviousAsReadModal from '@/screens/manga/modals/MarkPreviousAsReadModal';
-import VolumeModal from '@/screens/manga/modals/VolumeModal';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
@@ -23,7 +22,6 @@ export default function ChaptersTab({ isLoading, manga, style }: Props) {
   const { user } = useAuthContext();
   const [expandedVolumes, setExpandedVolumes] = useState<{ [volumeId: string]: boolean; }>({});
   const [updating, setUpdating] = useState<{ [id: string]: boolean; }>({});
-  const [selectedVolumeId, setSelectedVolumeId] = useState<string>();
   const [selectedChapterId, setSelectedChapterId] = useState<string>();
   const [previousUnread, setPreviousUnread] = useState<(Volume | Chapter)[]>();
 
@@ -164,33 +162,6 @@ export default function ChaptersTab({ isLoading, manga, style }: Props) {
           ]}
         />
       ) : null}
-
-      <VolumeModal
-        isLoading={isLoading}
-        volume={manga.volumes?.find((volume) => volume.id === selectedVolumeId)}
-        manga={manga}
-        onReadChange={(value) => {
-          if (!value) return;
-
-          const selectedVolume = manga.volumes?.find((volume) => volume.id === selectedVolumeId);
-          if (!selectedVolume) return;
-
-          const previousUnread = findPreviousVolumesChapters(selectedVolume)
-            .filter((value) => value instanceof Volume
-              ? !value['volume-entry']
-              : !value['chapter-entry']
-            );
-
-          if (previousUnread.length > 0) {
-            setPreviousUnread(previousUnread);
-          }
-        }}
-        updating={selectedVolumeId ? updating[selectedVolumeId] : false}
-        onUpdatingChange={(value) => setUpdating((prev) => ({ ...prev, [selectedVolumeId ?? '']: value }))}
-        onChapterUpdatingChange={(id, value) => setUpdating((prev) => ({ ...prev, [id]: value }))}
-        onRequestClose={() => setSelectedVolumeId(undefined)}
-        visible={!!selectedVolumeId}
-      />
 
       <ChapterModal
         isLoading={isLoading}
