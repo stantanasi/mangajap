@@ -1,13 +1,13 @@
+import GridList from '@/components/atoms/GridList';
+import RefreshControl from '@/components/atoms/RefreshControl';
+import AnimeCard from '@/components/molecules/AnimeCard';
+import Header from '@/components/molecules/Header';
+import MangaCard from '@/components/molecules/MangaCard';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import { Anime, AnimeEntry } from '@/models';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import GridList from '../../components/atoms/GridList';
-import RefreshControl from '../../components/atoms/RefreshControl';
-import AnimeCard from '../../components/molecules/AnimeCard';
-import Header from '../../components/molecules/Header';
-import MangaCard from '../../components/molecules/MangaCard';
-import LoadingScreen from '../../components/organisms/LoadingScreen';
-import { Anime, AnimeEntry } from '../../models';
 import { useLibrary } from './hooks/useLibrary';
 
 type Props = {

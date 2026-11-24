@@ -1,8 +1,8 @@
+import { Follow, User } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import FollowsScreen from '@/screens/follows/FollowsScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useState } from 'react';
-import { Follow, User } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import FollowsScreen from '../FollowsScreen';
 
 export const useFollows = ({
   type,

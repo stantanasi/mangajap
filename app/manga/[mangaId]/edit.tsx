@@ -1,9 +1,9 @@
+import AuthGuard from '@/guards/AuthGuard';
+import { Manga } from '@/models';
+import { useAppSelector } from '@/redux/store';
+import MangaSaveScreen from '@/screens/manga-save/MangaSaveScreen';
 import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
-import AuthGuard from '../../../guards/AuthGuard';
-import { Manga } from '../../../models';
-import { useAppSelector } from '../../../redux/store';
-import MangaSaveScreen from '../../../screens/manga-save/MangaSaveScreen';
 
 type Params = {
   mangaId: string;

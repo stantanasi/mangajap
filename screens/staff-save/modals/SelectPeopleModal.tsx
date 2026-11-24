@@ -1,10 +1,10 @@
+import SearchBar from '@/components/atoms/SearchBar';
+import PeopleCard from '@/components/molecules/PeopleCard';
+import { People } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import notify from '@/utils/notify';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Modal, Pressable, View } from 'react-native';
-import SearchBar from '../../../components/atoms/SearchBar';
-import PeopleCard from '../../../components/molecules/PeopleCard';
-import { People } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
 
 type Props = {
   onSelect: (people: People) => void;

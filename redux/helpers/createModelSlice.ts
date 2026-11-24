@@ -1,6 +1,6 @@
+import { State } from "@/redux/store";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { ExtractDocType, Json, JsonApiIdentifier } from "@stantanasi/jsonapi-client";
-import { State } from "../store";
 
 type Relationships<DocType> = Extract<{
   [K in keyof DocType]: ExtractDocType<DocType[K]> extends never ? never : K;

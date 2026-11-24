@@ -1,8 +1,8 @@
+import { useAuthContext } from '@/contexts/AuthContext';
+import { User } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import notify from '@/utils/notify';
 import { useEffect, useState } from 'react';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { User } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
 
 export const useProfileEdit = () => {
   const dispatch = useAppDispatch();

@@ -1,6 +1,6 @@
+import { createReduxHelpers } from '@/redux/helpers/createReduxHelpers';
+import { AppDispatch } from '@/redux/store';
 import { model, Schema } from '@stantanasi/jsonapi-client';
-import { createReduxHelpers } from '../redux/helpers/createReduxHelpers';
-import { AppDispatch } from '../redux/store';
 import AnimeEntry from './anime-entry.model';
 import Follow from './follow.model';
 import MangaEntry from './manga-entry.model';

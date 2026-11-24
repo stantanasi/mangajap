@@ -1,8 +1,8 @@
+import { People } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import PeopleScreen from '@/screens/people/PeopleScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useState } from 'react';
-import { People } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import PeopleScreen from '../PeopleScreen';
 
 export const usePeople = ({
   peopleId,

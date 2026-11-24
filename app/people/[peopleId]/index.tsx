@@ -1,8 +1,8 @@
+import { People } from '@/models';
+import { useAppSelector } from '@/redux/store';
+import PeopleScreen from '@/screens/people/PeopleScreen';
 import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
-import { People } from '../../../models';
-import { useAppSelector } from '../../../redux/store';
-import PeopleScreen from '../../../screens/people/PeopleScreen';
 
 type Params = {
   peopleId: string;

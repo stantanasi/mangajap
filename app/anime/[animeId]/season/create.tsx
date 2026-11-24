@@ -1,7 +1,7 @@
+import AuthGuard from '@/guards/AuthGuard';
+import SeasonSaveScreen from '@/screens/season-save/SeasonSaveScreen';
 import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
-import AuthGuard from '../../../../guards/AuthGuard';
-import SeasonSaveScreen from '../../../../screens/season-save/SeasonSaveScreen';
 
 type Params = {
   animeId: string;

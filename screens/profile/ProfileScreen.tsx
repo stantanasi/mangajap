@@ -1,10 +1,10 @@
+import RefreshControl from '@/components/atoms/RefreshControl';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import Tabs from '@/components/organisms/Tabs';
+import { useAuthContext } from '@/contexts/AuthContext';
 import { router } from 'expo-router';
 import { StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import RefreshControl from '../../components/atoms/RefreshControl';
-import LoadingScreen from '../../components/organisms/LoadingScreen';
-import Tabs from '../../components/organisms/Tabs';
-import { useAuthContext } from '../../contexts/AuthContext';
 import Header from './components/Header';
 import { useProfile } from './hooks/useProfile';
 import AnimeTab from './tabs/AnimeTab';

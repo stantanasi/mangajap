@@ -1,6 +1,6 @@
+import { AppThunk, RootState, RootStateKeys, slices } from "@/redux/store";
 import { createSelector } from "@reduxjs/toolkit";
 import { ExtractDocType, Model, ModelConstructor, ModelInstance, models } from "@stantanasi/jsonapi-client";
-import { AppThunk, RootState, RootStateKeys, slices } from "../store";
 
 type Relationships<DocType> = Extract<{
   [K in keyof DocType]: ExtractDocType<DocType[K]> extends never ? never : K;

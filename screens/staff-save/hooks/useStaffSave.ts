@@ -1,8 +1,8 @@
+import { Anime, Manga, Staff } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import StaffSaveScreen from '@/screens/staff-save/StaffSaveScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useMemo, useState } from 'react';
-import { Anime, Manga, Staff } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import StaffSaveScreen from '../StaffSaveScreen';
 
 export const useStaffSave = ({
   animeId,

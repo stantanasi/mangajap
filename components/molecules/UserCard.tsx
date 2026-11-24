@@ -1,5 +1,5 @@
+import { User } from '@/models';
 import { Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { User } from '../../models';
 
 type Props = PressableProps & {
   user: User;

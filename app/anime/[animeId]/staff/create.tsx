@@ -1,7 +1,7 @@
+import AuthGuard from '@/guards/AuthGuard';
+import StaffSaveScreen from '@/screens/staff-save/StaffSaveScreen';
 import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
-import AuthGuard from '../../../../guards/AuthGuard';
-import StaffSaveScreen from '../../../../screens/staff-save/StaffSaveScreen';
 
 type Params = {
   animeId: string;

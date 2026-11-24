@@ -1,13 +1,13 @@
+import Modal from '@/components/atoms/Modal';
+import SearchBar from '@/components/atoms/SearchBar';
+import AnimeCard from '@/components/molecules/AnimeCard';
+import MangaCard from '@/components/molecules/MangaCard';
+import Tabs from '@/components/organisms/Tabs';
+import { Anime, Manga } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import notify from '@/utils/notify';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import Modal from '../../../components/atoms/Modal';
-import SearchBar from '../../../components/atoms/SearchBar';
-import AnimeCard from '../../../components/molecules/AnimeCard';
-import MangaCard from '../../../components/molecules/MangaCard';
-import Tabs from '../../../components/organisms/Tabs';
-import { Anime, Manga } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
 
 type Props = {
   onSelect: (destination: Anime | Manga) => void;

@@ -1,13 +1,13 @@
+import Checkbox from '@/components/atoms/Checkbox';
+import { useAppContext } from '@/contexts/AppContext';
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Franchise, Manga, MangaEntry, User } from '@/models';
+import { FranchiseRole } from '@/models/franchise.model';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { useState } from 'react';
 import { Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { useAppContext } from '../../contexts/AppContext';
-import { useAuthContext } from '../../contexts/AuthContext';
-import { Franchise, Manga, MangaEntry, User } from '../../models';
-import { FranchiseRole } from '../../models/franchise.model';
-import { useAppDispatch } from '../../redux/store';
-import notify from '../../utils/notify';
-import Checkbox from '../atoms/Checkbox';
 
 type Variants = 'default' | 'horizontal';
 

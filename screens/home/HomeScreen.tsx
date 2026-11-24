@@ -1,11 +1,11 @@
+import RefreshControl from '@/components/atoms/RefreshControl';
+import AnimeCard from '@/components/molecules/AnimeCard';
+import MangaCard from '@/components/molecules/MangaCard';
+import SectionHeader from '@/components/molecules/SectionHeader';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
 import { router } from 'expo-router';
 import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import RefreshControl from '../../components/atoms/RefreshControl';
-import AnimeCard from '../../components/molecules/AnimeCard';
-import MangaCard from '../../components/molecules/MangaCard';
-import SectionHeader from '../../components/molecules/SectionHeader';
-import LoadingScreen from '../../components/organisms/LoadingScreen';
 import { useHome } from './hooks/useHome';
 
 export default function HomeScreen() {

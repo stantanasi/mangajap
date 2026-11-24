@@ -1,5 +1,5 @@
+import { createReduxHelpers } from '@/redux/helpers/createReduxHelpers';
 import { model, Schema } from '@stantanasi/jsonapi-client';
-import { createReduxHelpers } from '../redux/helpers/createReduxHelpers';
 import Anime from './anime.model';
 import Chapter from './chapter.model';
 import Episode from './episode.model';

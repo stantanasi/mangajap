@@ -1,3 +1,11 @@
+import RefreshControl from '@/components/atoms/RefreshControl';
+import Header from '@/components/molecules/Header';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import { useAppContext } from '@/contexts/AppContext';
+import { User } from '@/models';
+import { IUser } from '@/models/user.model';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { Object } from '@stantanasi/jsonapi-client';
 import { launchImageLibraryAsync } from 'expo-image-picker';
@@ -5,14 +13,6 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import RefreshControl from '../../components/atoms/RefreshControl';
-import Header from '../../components/molecules/Header';
-import LoadingScreen from '../../components/organisms/LoadingScreen';
-import { useAppContext } from '../../contexts/AppContext';
-import { User } from '../../models';
-import { IUser } from '../../models/user.model';
-import { useAppDispatch } from '../../redux/store';
-import notify from '../../utils/notify';
 import { useProfileEdit } from './hooks/useProfileEdit';
 
 export default function ProfileEditScreen() {

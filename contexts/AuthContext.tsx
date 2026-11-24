@@ -1,9 +1,9 @@
+import { auth } from '@/firebaseConfig';
+import { User } from '@/models';
+import { useAppDispatch } from '@/redux/store';
 import { connect } from '@stantanasi/jsonapi-client';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { createContext, PropsWithChildren, useContext, useEffect, useState } from 'react';
-import { auth } from '../firebaseConfig';
-import { User } from '../models';
-import { useAppDispatch } from '../redux/store';
 
 interface IAuthContext {
   isReady: boolean;

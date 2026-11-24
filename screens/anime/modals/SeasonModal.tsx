@@ -1,14 +1,14 @@
+import AutoHeightImage from '@/components/atoms/AutoHeightImage';
+import Checkbox from '@/components/atoms/Checkbox';
+import Modal from '@/components/atoms/Modal';
+import { useAppContext } from '@/contexts/AppContext';
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Anime, Episode, EpisodeEntry, Season, User } from '@/models';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { router } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import AutoHeightImage from '../../../components/atoms/AutoHeightImage';
-import Checkbox from '../../../components/atoms/Checkbox';
-import Modal from '../../../components/atoms/Modal';
-import { useAppContext } from '../../../contexts/AppContext';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Anime, Episode, EpisodeEntry, Season, User } from '../../../models';
-import { useAppDispatch } from '../../../redux/store';
-import notify from '../../../utils/notify';
 
 type Props = {
   isLoading: boolean;

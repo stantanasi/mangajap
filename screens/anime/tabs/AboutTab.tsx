@@ -1,16 +1,16 @@
+import AutoHeightImage from '@/components/atoms/AutoHeightImage';
+import AnimeCard from '@/components/molecules/AnimeCard';
+import MangaCard from '@/components/molecules/MangaCard';
+import PeopleCard from '@/components/molecules/PeopleCard';
+import Tabs from '@/components/organisms/Tabs';
+import { useAppContext } from '@/contexts/AppContext';
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Anime, Manga } from '@/models';
+import { AnimeType } from '@/models/anime.model';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { router } from 'expo-router';
 import { Fragment, useState } from 'react';
 import { FlatList, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import AutoHeightImage from '../../../components/atoms/AutoHeightImage';
-import AnimeCard from '../../../components/molecules/AnimeCard';
-import MangaCard from '../../../components/molecules/MangaCard';
-import PeopleCard from '../../../components/molecules/PeopleCard';
-import Tabs from '../../../components/organisms/Tabs';
-import { useAppContext } from '../../../contexts/AppContext';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Anime, Manga } from '../../../models';
-import { AnimeType } from '../../../models/anime.model';
 
 type Props = {
   isLoading: boolean;

@@ -1,8 +1,8 @@
+import { Anime } from '@/models';
+import { useAppSelector } from '@/redux/store';
+import AnimeScreen from '@/screens/anime/AnimeScreen';
 import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
-import { Anime } from '../../../models';
-import { useAppSelector } from '../../../redux/store';
-import AnimeScreen from '../../../screens/anime/AnimeScreen';
 
 type Params = {
   animeId: string;

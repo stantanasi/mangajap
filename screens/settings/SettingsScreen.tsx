@@ -1,12 +1,12 @@
+import Alert from '@/components/atoms/Alert';
+import Header from '@/components/molecules/Header';
+import { useAuthContext } from '@/contexts/AuthContext';
+import { User } from '@/models';
+import notify from '@/utils/notify';
 import { router } from 'expo-router';
 import { ComponentProps, useState } from 'react';
 import { SectionList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Alert from '../../components/atoms/Alert';
-import Header from '../../components/molecules/Header';
-import { useAuthContext } from '../../contexts/AuthContext';
-import { User } from '../../models';
-import notify from '../../utils/notify';
 import SettingRow from './components/SettingRow';
 
 export default function SettingsScreen() {

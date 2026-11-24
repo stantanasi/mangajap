@@ -1,16 +1,16 @@
+import EpisodeCard from '@/components/molecules/EpisodeCard';
+import ExpandableFloatingActionButton from '@/components/molecules/ExpandableFloatingActionButton';
+import SeasonCard from '@/components/molecules/SeasonCard';
+import Tabs from '@/components/organisms/Tabs';
+import { useAppContext } from '@/contexts/AppContext';
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Anime, Episode, Season } from '@/models';
+import EpisodeModal from '@/screens/anime/modals/EpisodeModal';
+import MarkPreviousAsWatchedModal from '@/screens/anime/modals/MarkPreviousAsWatchedModal';
+import SeasonModal from '@/screens/anime/modals/SeasonModal';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import EpisodeCard from '../../../components/molecules/EpisodeCard';
-import ExpandableFloatingActionButton from '../../../components/molecules/ExpandableFloatingActionButton';
-import SeasonCard from '../../../components/molecules/SeasonCard';
-import Tabs from '../../../components/organisms/Tabs';
-import { useAppContext } from '../../../contexts/AppContext';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Anime, Episode, Season } from '../../../models';
-import EpisodeModal from '../modals/EpisodeModal';
-import MarkPreviousAsWatchedModal from '../modals/MarkPreviousAsWatchedModal';
-import SeasonModal from '../modals/SeasonModal';
 
 type Props = {
   isLoading: boolean;

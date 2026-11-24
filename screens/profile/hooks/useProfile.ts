@@ -1,9 +1,9 @@
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Follow, User } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import ProfileScreen from '@/screens/profile/ProfileScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useState } from 'react';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Follow, User } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import ProfileScreen from '../ProfileScreen';
 
 export const useProfile = ({
   ...params

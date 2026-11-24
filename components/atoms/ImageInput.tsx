@@ -1,6 +1,6 @@
+import notify from '@/utils/notify';
 import { launchImageLibraryAsync } from 'expo-image-picker';
 import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import notify from '../../utils/notify';
 import AutoHeightImage from './AutoHeightImage';
 import InputLabel from './InputLabel';
 

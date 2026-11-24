@@ -1,10 +1,10 @@
+import RefreshControl from '@/components/atoms/RefreshControl';
+import Header from '@/components/molecules/Header';
+import UserCard from '@/components/molecules/UserCard';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
 import { router } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import RefreshControl from '../../components/atoms/RefreshControl';
-import Header from '../../components/molecules/Header';
-import UserCard from '../../components/molecules/UserCard';
-import LoadingScreen from '../../components/organisms/LoadingScreen';
 import { useFollows } from './hooks/useFollows';
 
 type Props = {

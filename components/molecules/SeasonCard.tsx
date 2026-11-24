@@ -1,12 +1,12 @@
+import Checkbox from '@/components/atoms/Checkbox';
+import ProgressBar from '@/components/atoms/ProgressBar';
+import { useAppContext } from '@/contexts/AppContext';
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Episode, EpisodeEntry, Season, User } from '@/models';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { useAppContext } from '../../contexts/AppContext';
-import { useAuthContext } from '../../contexts/AuthContext';
-import { Episode, EpisodeEntry, Season, User } from '../../models';
-import { useAppDispatch } from '../../redux/store';
-import notify from '../../utils/notify';
-import Checkbox from '../atoms/Checkbox';
-import ProgressBar from '../atoms/ProgressBar';
 
 type Props = PressableProps & {
   isLoading: boolean;

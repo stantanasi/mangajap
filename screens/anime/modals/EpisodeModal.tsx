@@ -1,16 +1,16 @@
+import AutoHeightImage from '@/components/atoms/AutoHeightImage';
+import Checkbox from '@/components/atoms/Checkbox';
+import DateTimePicker from '@/components/atoms/DateTimePicker';
+import Modal from '@/components/atoms/Modal';
+import { useAppContext } from '@/contexts/AppContext';
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Anime, Episode, EpisodeEntry, User } from '@/models';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import AutoHeightImage from '../../../components/atoms/AutoHeightImage';
-import Checkbox from '../../../components/atoms/Checkbox';
-import DateTimePicker from '../../../components/atoms/DateTimePicker';
-import Modal from '../../../components/atoms/Modal';
-import { useAppContext } from '../../../contexts/AppContext';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Anime, Episode, EpisodeEntry, User } from '../../../models';
-import { useAppDispatch } from '../../../redux/store';
-import notify from '../../../utils/notify';
 
 type Props = {
   isLoading: boolean;

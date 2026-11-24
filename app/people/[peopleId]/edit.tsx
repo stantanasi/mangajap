@@ -1,9 +1,9 @@
+import AuthGuard from '@/guards/AuthGuard';
+import { People } from '@/models';
+import { useAppSelector } from '@/redux/store';
+import PeopleSaveScreen from '@/screens/people-save/PeopleSaveScreen';
 import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
-import AuthGuard from '../../../guards/AuthGuard';
-import { People } from '../../../models';
-import { useAppSelector } from '../../../redux/store';
-import PeopleSaveScreen from '../../../screens/people-save/PeopleSaveScreen';
 
 type Params = {
   peopleId: string;

@@ -1,8 +1,8 @@
+import AnimeCard from '@/components/molecules/AnimeCard';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import { Anime } from '@/models';
 import { router } from 'expo-router';
 import { ActivityIndicator, FlatList, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import AnimeCard from '../../../components/molecules/AnimeCard';
-import LoadingScreen from '../../../components/organisms/LoadingScreen';
-import { Anime } from '../../../models';
 
 type Props = {
   isLoading: boolean;

@@ -1,20 +1,20 @@
+import ImageInput from '@/components/atoms/ImageInput';
+import RefreshControl from '@/components/atoms/RefreshControl';
+import SelectInput from '@/components/atoms/SelectInput';
+import TextInput from '@/components/atoms/TextInput';
+import Header from '@/components/molecules/Header';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import { useAppContext } from '@/contexts/AppContext';
+import { Anime } from '@/models';
+import { AnimeStatus, AnimeType, IAnime } from '@/models/anime.model';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { Object } from '@stantanasi/jsonapi-client';
 import Checkbox from 'expo-checkbox';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import ImageInput from '../../components/atoms/ImageInput';
-import RefreshControl from '../../components/atoms/RefreshControl';
-import SelectInput from '../../components/atoms/SelectInput';
-import TextInput from '../../components/atoms/TextInput';
-import Header from '../../components/molecules/Header';
-import LoadingScreen from '../../components/organisms/LoadingScreen';
-import { useAppContext } from '../../contexts/AppContext';
-import { Anime } from '../../models';
-import { AnimeStatus, AnimeType, IAnime } from '../../models/anime.model';
-import { useAppDispatch } from '../../redux/store';
-import notify from '../../utils/notify';
 import { useAnimeSave } from './hooks/useAnimeSave';
 
 type Props = {

@@ -1,10 +1,10 @@
+import { useAuthContext } from '@/contexts/AuthContext';
+import notify from '@/utils/notify';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useAuthContext } from '../../contexts/AuthContext';
-import notify from '../../utils/notify';
 
 export default function RegisterScreen() {
   const { register } = useAuthContext();

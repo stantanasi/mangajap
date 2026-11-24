@@ -1,8 +1,8 @@
+import { Manga, Volume } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import VolumeSaveScreen from '@/screens/volume-save/VolumeSaveScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useMemo, useState } from 'react';
-import { Manga, Volume } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import VolumeSaveScreen from '../VolumeSaveScreen';
 
 export const useVolumeSave = ({
   mangaId,

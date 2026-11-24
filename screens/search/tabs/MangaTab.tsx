@@ -1,8 +1,8 @@
+import MangaCard from '@/components/molecules/MangaCard';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import { Manga } from '@/models';
 import { router } from 'expo-router';
 import { ActivityIndicator, FlatList, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import MangaCard from '../../../components/molecules/MangaCard';
-import LoadingScreen from '../../../components/organisms/LoadingScreen';
-import { Manga } from '../../../models';
 
 type Props = {
   isLoading: boolean;

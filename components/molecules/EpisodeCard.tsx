@@ -1,10 +1,10 @@
+import Checkbox from '@/components/atoms/Checkbox';
+import { useAppContext } from '@/contexts/AppContext';
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Episode, EpisodeEntry, User } from '@/models';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { useAppContext } from '../../contexts/AppContext';
-import { useAuthContext } from '../../contexts/AuthContext';
-import { Episode, EpisodeEntry, User } from '../../models';
-import { useAppDispatch } from '../../redux/store';
-import notify from '../../utils/notify';
-import Checkbox from '../atoms/Checkbox';
 
 type Props = PressableProps & {
   isLoading: boolean;

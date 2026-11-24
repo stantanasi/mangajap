@@ -1,9 +1,9 @@
+import Modal from '@/components/atoms/Modal';
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Episode, EpisodeEntry, Season, User } from '@/models';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { StyleSheet, Text, View } from 'react-native';
-import Modal from '../../../components/atoms/Modal';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Episode, EpisodeEntry, Season, User } from '../../../models';
-import { useAppDispatch } from '../../../redux/store';
-import notify from '../../../utils/notify';
 
 type Props = {
   previousUnwatched: (Season | Episode)[];

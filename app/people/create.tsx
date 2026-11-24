@@ -1,6 +1,6 @@
+import AuthGuard from '@/guards/AuthGuard';
+import PeopleSaveScreen from '@/screens/people-save/PeopleSaveScreen';
 import Head from 'expo-router/head';
-import AuthGuard from '../../guards/AuthGuard';
-import PeopleSaveScreen from '../../screens/people-save/PeopleSaveScreen';
 
 export default function PeopleCreatePage() {
   return (

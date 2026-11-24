@@ -1,7 +1,7 @@
+import AuthGuard from '@/guards/AuthGuard';
+import FranchiseSaveScreen from '@/screens/franchise-save/FranchiseSaveScreen';
 import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
-import AuthGuard from '../../../../guards/AuthGuard';
-import FranchiseSaveScreen from '../../../../screens/franchise-save/FranchiseSaveScreen';
 
 type Params = {
   mangaId: string;

@@ -1,5 +1,5 @@
+import HomeScreen from '@/screens/home/HomeScreen';
 import Head from 'expo-router/head';
-import HomeScreen from '../../screens/home/HomeScreen';
 
 export default function HomePage() {
   return (

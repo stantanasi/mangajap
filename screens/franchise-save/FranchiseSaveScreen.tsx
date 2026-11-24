@@ -1,18 +1,18 @@
+import InputLabel from '@/components/atoms/InputLabel';
+import RefreshControl from '@/components/atoms/RefreshControl';
+import SelectInput from '@/components/atoms/SelectInput';
+import Header from '@/components/molecules/Header';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import { useAppContext } from '@/contexts/AppContext';
+import { Franchise } from '@/models';
+import { FranchiseRole, IFranchise } from '@/models/franchise.model';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { Object } from '@stantanasi/jsonapi-client';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import InputLabel from '../../components/atoms/InputLabel';
-import RefreshControl from '../../components/atoms/RefreshControl';
-import SelectInput from '../../components/atoms/SelectInput';
-import Header from '../../components/molecules/Header';
-import LoadingScreen from '../../components/organisms/LoadingScreen';
-import { useAppContext } from '../../contexts/AppContext';
-import { Franchise } from '../../models';
-import { FranchiseRole, IFranchise } from '../../models/franchise.model';
-import { useAppDispatch } from '../../redux/store';
-import notify from '../../utils/notify';
 import { useFranchiseSave } from './hooks/useFranchiseSave';
 import SelectDestinationModal from './modals/SelectDestinationModal';
 

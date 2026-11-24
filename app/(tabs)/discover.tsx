@@ -1,5 +1,5 @@
+import DiscoverScreen from '@/screens/discover/DiscoverScreen';
 import Head from 'expo-router/head';
-import DiscoverScreen from '../../screens/discover/DiscoverScreen';
 
 export default function DiscoverPage() {
   return (

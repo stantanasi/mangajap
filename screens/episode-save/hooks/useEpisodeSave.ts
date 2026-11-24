@@ -1,8 +1,8 @@
+import { Anime, Episode, Season } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import EpisodeSaveScreen from '@/screens/episode-save/EpisodeSaveScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useMemo, useState } from 'react';
-import { Anime, Episode, Season } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import EpisodeSaveScreen from '../EpisodeSaveScreen';
 
 export const useEpisodeSave = ({
   animeId,

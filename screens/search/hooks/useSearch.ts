@@ -1,7 +1,7 @@
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Anime, Manga, People, User } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { useState } from 'react';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Anime, Manga, People, User } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
 
 export const useSearch = () => {
   const dispatch = useAppDispatch();

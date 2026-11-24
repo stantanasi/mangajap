@@ -1,8 +1,8 @@
+import { Anime, Genre, Theme } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import AnimeSaveScreen from '@/screens/anime-save/AnimeSaveScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useMemo, useState } from 'react';
-import { Anime, Genre, Theme } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import AnimeSaveScreen from '../AnimeSaveScreen';
 
 export const useAnimeSave = ({
   animeId,

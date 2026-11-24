@@ -1,12 +1,12 @@
+import ProgressBar from '@/components/atoms/ProgressBar';
+import RefreshControl from '@/components/atoms/RefreshControl';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import Tabs from '@/components/organisms/Tabs';
+import { useAppContext } from '@/contexts/AppContext';
+import { useAuthContext } from '@/contexts/AuthContext';
 import { router } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import ProgressBar from '../../components/atoms/ProgressBar';
-import RefreshControl from '../../components/atoms/RefreshControl';
-import LoadingScreen from '../../components/organisms/LoadingScreen';
-import Tabs from '../../components/organisms/Tabs';
-import { useAppContext } from '../../contexts/AppContext';
-import { useAuthContext } from '../../contexts/AuthContext';
 import AddMangaButton from './components/AddMangaButton';
 import { useManga } from './hooks/useManga';
 import AboutTab from './tabs/AboutTab';

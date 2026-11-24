@@ -1,6 +1,6 @@
+import TopBar from '@/components/atoms/TopBar';
 import { ComponentProps, PropsWithChildren, ReactElement } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import TopBar from '../atoms/TopBar';
 
 type Props = PropsWithChildren & ComponentProps<typeof TopBar> & {
   style?: StyleProp<ViewStyle>;

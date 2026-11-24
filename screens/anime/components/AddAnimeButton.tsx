@@ -1,10 +1,10 @@
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Anime, AnimeEntry, User } from '@/models';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Anime, AnimeEntry, User } from '../../../models';
-import { useAppDispatch } from '../../../redux/store';
-import notify from '../../../utils/notify';
 
 type Props = {
   anime: Anime;

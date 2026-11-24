@@ -1,18 +1,18 @@
+import ImageInput from '@/components/atoms/ImageInput';
+import RefreshControl from '@/components/atoms/RefreshControl';
+import TextInput from '@/components/atoms/TextInput';
+import Header from '@/components/molecules/Header';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import { useAppContext } from '@/contexts/AppContext';
+import { People } from '@/models';
+import { IPeople } from '@/models/people.model';
+import { useAppDispatch } from '@/redux/store';
+import notify from '@/utils/notify';
 import { Object } from '@stantanasi/jsonapi-client';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import ImageInput from '../../components/atoms/ImageInput';
-import RefreshControl from '../../components/atoms/RefreshControl';
-import TextInput from '../../components/atoms/TextInput';
-import Header from '../../components/molecules/Header';
-import LoadingScreen from '../../components/organisms/LoadingScreen';
-import { useAppContext } from '../../contexts/AppContext';
-import { People } from '../../models';
-import { IPeople } from '../../models/people.model';
-import { useAppDispatch } from '../../redux/store';
-import notify from '../../utils/notify';
 import { usePeopleSave } from './hooks/usePeopleSave';
 
 type Props = {

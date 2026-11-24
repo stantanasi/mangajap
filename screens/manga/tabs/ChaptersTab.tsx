@@ -1,16 +1,16 @@
+import ChapterCard from '@/components/molecules/ChapterCard';
+import ExpandableFloatingActionButton from '@/components/molecules/ExpandableFloatingActionButton';
+import VolumeCard from '@/components/molecules/VolumeCard';
+import Tabs from '@/components/organisms/Tabs';
+import { useAppContext } from '@/contexts/AppContext';
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Chapter, Manga, Volume } from '@/models';
+import ChapterModal from '@/screens/manga/modals/ChapterModal';
+import MarkPreviousAsReadModal from '@/screens/manga/modals/MarkPreviousAsReadModal';
+import VolumeModal from '@/screens/manga/modals/VolumeModal';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import ChapterCard from '../../../components/molecules/ChapterCard';
-import ExpandableFloatingActionButton from '../../../components/molecules/ExpandableFloatingActionButton';
-import VolumeCard from '../../../components/molecules/VolumeCard';
-import Tabs from '../../../components/organisms/Tabs';
-import { useAppContext } from '../../../contexts/AppContext';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Chapter, Manga, Volume } from '../../../models';
-import ChapterModal from '../modals/ChapterModal';
-import MarkPreviousAsReadModal from '../modals/MarkPreviousAsReadModal';
-import VolumeModal from '../modals/VolumeModal';
 
 type Props = {
   isLoading: boolean;

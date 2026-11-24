@@ -1,5 +1,5 @@
+import { useAuthContext } from '@/contexts/AuthContext';
 import { Redirect } from 'expo-router';
-import { useAuthContext } from '../contexts/AuthContext';
 import { PropsWithChildren } from 'react';
 
 type Props = PropsWithChildren<{

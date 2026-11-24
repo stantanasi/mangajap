@@ -1,5 +1,5 @@
+import FollowsScreen from '@/screens/follows/FollowsScreen';
 import { useLocalSearchParams } from 'expo-router';
-import FollowsScreen from '../../../../screens/follows/FollowsScreen';
 
 type Params = {
   userId: string;

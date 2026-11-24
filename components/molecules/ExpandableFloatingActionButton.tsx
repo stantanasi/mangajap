@@ -1,7 +1,7 @@
+import FloatingActionButton from '@/components/atoms/FloatingActionButton';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { ComponentProps, useState } from 'react';
 import { Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import FloatingActionButton from '../atoms/FloatingActionButton';
 
 type Props = PressableProps & {
   icon: ComponentProps<typeof MaterialIcons>['name'];

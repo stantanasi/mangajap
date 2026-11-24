@@ -1,5 +1,5 @@
+import { People } from '@/models';
 import { Image, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { People } from '../../../models';
 
 type Props = {
   people: People;

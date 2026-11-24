@@ -1,6 +1,6 @@
+import LibraryScreen from '@/screens/library/LibraryScreen';
 import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
-import LibraryScreen from '../../../../screens/library/LibraryScreen';
 
 type Params = {
   userId: string;

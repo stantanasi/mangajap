@@ -1,8 +1,8 @@
+import { Anime, Franchise, Manga } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import FranchiseSaveScreen from '@/screens/franchise-save/FranchiseSaveScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useMemo, useState } from 'react';
-import { Anime, Franchise, Manga } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import FranchiseSaveScreen from '../FranchiseSaveScreen';
 
 export const useFranchiseSave = ({
   animeId,

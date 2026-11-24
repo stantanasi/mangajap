@@ -1,8 +1,8 @@
+import { AnimeEntry, MangaEntry, User } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import LibraryScreen from '@/screens/library/LibraryScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useState } from 'react';
-import { AnimeEntry, MangaEntry, User } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import LibraryScreen from '../LibraryScreen';
 
 export const useLibrary = ({
   type,

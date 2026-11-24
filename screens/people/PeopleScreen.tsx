@@ -1,13 +1,13 @@
+import RefreshControl from '@/components/atoms/RefreshControl';
+import AnimeCard from '@/components/molecules/AnimeCard';
+import MangaCard from '@/components/molecules/MangaCard';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import Tabs from '@/components/organisms/Tabs';
+import { useAppContext } from '@/contexts/AppContext';
+import { useAuthContext } from '@/contexts/AuthContext';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import RefreshControl from '../../components/atoms/RefreshControl';
-import AnimeCard from '../../components/molecules/AnimeCard';
-import MangaCard from '../../components/molecules/MangaCard';
-import LoadingScreen from '../../components/organisms/LoadingScreen';
-import Tabs from '../../components/organisms/Tabs';
-import { useAppContext } from '../../contexts/AppContext';
-import { useAuthContext } from '../../contexts/AuthContext';
 import Header from './components/Header';
 import { usePeople } from './hooks/usePeople';
 

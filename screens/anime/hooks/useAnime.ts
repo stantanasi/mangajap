@@ -1,9 +1,9 @@
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Anime } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import AnimeScreen from '@/screens/anime/AnimeScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useState } from 'react';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Anime } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import AnimeScreen from '../AnimeScreen';
 
 export const useAnime = ({
   animeId,

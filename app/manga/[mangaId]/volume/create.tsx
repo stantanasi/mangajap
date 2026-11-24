@@ -1,7 +1,7 @@
+import AuthGuard from '@/guards/AuthGuard';
+import VolumeSaveScreen from '@/screens/volume-save/VolumeSaveScreen';
 import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
-import AuthGuard from '../../../../guards/AuthGuard';
-import VolumeSaveScreen from '../../../../screens/volume-save/VolumeSaveScreen';
 
 type Params = {
   mangaId: string;

@@ -1,8 +1,8 @@
+import { Genre, Manga, Theme } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import MangaSaveScreen from '@/screens/manga-save/MangaSaveScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useMemo, useState } from 'react';
-import { Genre, Manga, Theme } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import MangaSaveScreen from '../MangaSaveScreen';
 
 export const useMangaSave = ({
   mangaId,

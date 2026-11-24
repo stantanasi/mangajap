@@ -1,8 +1,8 @@
+import { Chapter, Manga, Volume } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import ChapterSaveScreen from '@/screens/chapter-save/ChapterSaveScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useMemo, useState } from 'react';
-import { Chapter, Manga, Volume } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import ChapterSaveScreen from '../ChapterSaveScreen';
 
 export const useChapterSave = ({
   mangaId,

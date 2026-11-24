@@ -1,8 +1,8 @@
+import UserCard from '@/components/molecules/UserCard';
+import LoadingScreen from '@/components/organisms/LoadingScreen';
+import { User } from '@/models';
 import { router } from 'expo-router';
 import { ActivityIndicator, FlatList, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import UserCard from '../../../components/molecules/UserCard';
-import LoadingScreen from '../../../components/organisms/LoadingScreen';
-import { User } from '../../../models';
 
 type Props = {
   isLoading: boolean;

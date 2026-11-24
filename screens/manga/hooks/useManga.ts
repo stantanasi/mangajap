@@ -1,9 +1,9 @@
+import { useAuthContext } from '@/contexts/AuthContext';
+import { Manga } from '@/models';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import MangaScreen from '@/screens/manga/MangaScreen';
+import notify from '@/utils/notify';
 import { ComponentProps, useEffect, useState } from 'react';
-import { useAuthContext } from '../../../contexts/AuthContext';
-import { Manga } from '../../../models';
-import { useAppDispatch, useAppSelector } from '../../../redux/store';
-import notify from '../../../utils/notify';
-import MangaScreen from '../MangaScreen';
 
 export const useManga = ({
   mangaId,

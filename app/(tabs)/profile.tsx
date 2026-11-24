@@ -1,5 +1,5 @@
+import ProfileScreen from '@/screens/profile/ProfileScreen';
 import Head from 'expo-router/head';
-import ProfileScreen from '../../screens/profile/ProfileScreen';
 
 export default function ProfilePage() {
   return (

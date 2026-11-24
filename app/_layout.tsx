@@ -1,3 +1,7 @@
+import AppProvider, { useAppContext } from '@/contexts/AppContext';
+import AuthProvider, { useAuthContext } from '@/contexts/AuthContext';
+import store, { persistor } from '@/redux/store';
+import Toaster from '@/utils/toast/Toaster';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -6,10 +10,6 @@ import { Image, Platform, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
-import AppProvider, { useAppContext } from '../contexts/AppContext';
-import AuthProvider, { useAuthContext } from '../contexts/AuthContext';
-import store, { persistor } from '../redux/store';
-import Toaster from '../utils/toast/Toaster';
 
 function RootContent() {
   const { isReady: isAppReady, isOffline: isAppOffline } = useAppContext();
@@ -25,7 +25,7 @@ function RootContent() {
     if (Platform.OS === 'web') {
       return (
         <Image
-          source={require('../assets/splash.png')}
+          source={require('@/assets/splash.png')}
           resizeMode="contain"
           style={{
             width: '100%',

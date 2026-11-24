@@ -1,7 +1,7 @@
+import { People, Staff } from '@/models';
+import { StaffRole } from '@/models/staff.model';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { People, Staff } from '../../models';
-import { StaffRole } from '../../models/staff.model';
 
 type Variants = 'default' | 'horizontal';
 
