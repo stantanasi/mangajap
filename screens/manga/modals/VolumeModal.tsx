@@ -1,6 +1,6 @@
-import AutoHeightImage from '@/components/atoms/AutoHeightImage';
 import Checkbox from '@/components/atoms/Checkbox';
 import DateTimePicker from '@/components/atoms/DateTimePicker';
+import Image from '@/components/atoms/Image';
 import Modal from '@/components/atoms/Modal';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
@@ -163,8 +163,9 @@ export default function VolumeModal({
         ) : null}
       </View>
 
-      <AutoHeightImage
+      <Image
         source={{ uri: volume.cover ?? undefined }}
+        autoHeight
         style={styles.cover}
       />
 

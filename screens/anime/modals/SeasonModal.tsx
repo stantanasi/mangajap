@@ -1,5 +1,5 @@
-import AutoHeightImage from '@/components/atoms/AutoHeightImage';
 import Checkbox from '@/components/atoms/Checkbox';
+import Image from '@/components/atoms/Image';
 import Modal from '@/components/atoms/Modal';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
@@ -133,8 +133,9 @@ export default function SeasonModal({
         ) : null}
       </View>
 
-      <AutoHeightImage
+      <Image
         source={{ uri: season.poster ?? undefined }}
+        autoHeight
         style={styles.poster}
       />
 

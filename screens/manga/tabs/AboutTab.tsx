@@ -1,4 +1,4 @@
-import AutoHeightImage from '@/components/atoms/AutoHeightImage';
+import Image from '@/components/atoms/Image';
 import AnimeCard from '@/components/molecules/AnimeCard';
 import MangaCard from '@/components/molecules/MangaCard';
 import PeopleCard from '@/components/molecules/PeopleCard';
@@ -26,8 +26,9 @@ export default function AboutTab({ isLoading, manga, style }: Props) {
 
   return (
     <Tabs.ScrollView style={[styles.container, style]}>
-      <AutoHeightImage
+      <Image
         source={{ uri: manga.poster ?? undefined }}
+        autoHeight
         style={styles.poster}
       />
 

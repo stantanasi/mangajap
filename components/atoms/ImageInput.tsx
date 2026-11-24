@@ -1,7 +1,7 @@
 import notify from '@/utils/notify';
 import { launchImageLibraryAsync } from 'expo-image-picker';
 import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import AutoHeightImage from './AutoHeightImage';
+import Image from './Image';
 import InputLabel from './InputLabel';
 
 type Props = {
@@ -41,8 +41,9 @@ export default function ImageInput({ label, value, onValueChange, style, inputSt
         }}
         style={[styles.input, inputStyle]}
       >
-        <AutoHeightImage
+        <Image
           source={{ uri: value ?? undefined }}
+          autoHeight
           resizeMode="contain"
         />
       </Pressable>
