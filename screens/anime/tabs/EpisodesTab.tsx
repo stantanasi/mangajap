@@ -7,7 +7,6 @@ import { useAuthContext } from '@/contexts/AuthContext';
 import { Anime, Episode, Season } from '@/models';
 import EpisodeModal from '@/screens/anime/modals/EpisodeModal';
 import MarkPreviousAsWatchedModal from '@/screens/anime/modals/MarkPreviousAsWatchedModal';
-import SeasonModal from '@/screens/anime/modals/SeasonModal';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
@@ -23,7 +22,6 @@ export default function EpisodesTab({ isLoading, anime, style }: Props) {
   const { user } = useAuthContext();
   const [expandedSeasons, setExpandedSeasons] = useState<{ [seasonId: string]: boolean; }>({});
   const [updating, setUpdating] = useState<{ [id: string]: boolean; }>({});
-  const [selectedSeasonId, setSelectedSeasonId] = useState<string>();
   const [selectedEpisodeId, setSelectedEpisodeId] = useState<string>();
   const [previousUnwatched, setPreviousUnwatched] = useState<(Season | Episode)[]>();
 
@@ -161,33 +159,6 @@ export default function EpisodesTab({ isLoading, anime, style }: Props) {
           ]}
         />
       ) : null}
-
-      <SeasonModal
-        isLoading={isLoading}
-        season={anime.seasons?.find((season) => season.id === selectedSeasonId)}
-        anime={anime}
-        onWatchedChange={(value) => {
-          if (!value) return;
-
-          const selectedSeason = anime.seasons?.find((season) => season.id === selectedSeasonId);
-          if (!selectedSeason) return;
-
-          const previousUnwatched = findPreviousSeasonsEpisodes(selectedSeason)
-            .filter((value) => value instanceof Season
-              ? value.episodes?.some((e) => !e['episode-entry'])
-              : !value['episode-entry']
-            );
-
-          if (previousUnwatched.length > 0) {
-            setPreviousUnwatched(previousUnwatched);
-          }
-        }}
-        updating={selectedSeasonId ? updating[selectedSeasonId] : false}
-        onUpdatingChange={(value) => setUpdating((prev) => ({ ...prev, [selectedSeasonId ?? '']: value }))}
-        onEpisodeUpdatingChange={(id, value) => setUpdating((prev) => ({ ...prev, [id]: value }))}
-        onRequestClose={() => setSelectedSeasonId(undefined)}
-        visible={!!selectedSeasonId}
-      />
 
       <EpisodeModal
         isLoading={isLoading}
