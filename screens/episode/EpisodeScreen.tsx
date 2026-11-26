@@ -5,6 +5,7 @@ import LoadingScreen from '../../components/organisms/LoadingScreen';
 import { useEpisode } from './hooks/useEpisode';
 
 type Props = {
+  animeId: string;
   episodeId: string;
 };
 
