@@ -5,7 +5,6 @@ import Tabs from '@/components/organisms/Tabs';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { Chapter, Manga, Volume } from '@/models';
-import ChapterModal from '@/screens/manga/modals/ChapterModal';
 import MarkPreviousAsReadModal from '@/screens/manga/modals/MarkPreviousAsReadModal';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -22,7 +21,6 @@ export default function ChaptersTab({ isLoading, manga, style }: Props) {
   const { user } = useAuthContext();
   const [expandedVolumes, setExpandedVolumes] = useState<{ [volumeId: string]: boolean; }>({});
   const [updating, setUpdating] = useState<{ [id: string]: boolean; }>({});
-  const [selectedChapterId, setSelectedChapterId] = useState<string>();
   const [previousUnread, setPreviousUnread] = useState<(Volume | Chapter)[]>();
 
   const sections = useMemo(() => {
@@ -125,7 +123,10 @@ export default function ChaptersTab({ isLoading, manga, style }: Props) {
               }
             }}
             updating={updating[item.id]}
-            onPress={() => setSelectedChapterId(item.id)}
+            onPress={() => router.navigate({
+              pathname: '/manga/[mangaId]/chapter/[chapterId]',
+              params: { mangaId: manga.id, chapterId: item.id },
+            })}
             style={{
               marginHorizontal: 16,
             }}
@@ -162,42 +163,6 @@ export default function ChaptersTab({ isLoading, manga, style }: Props) {
           ]}
         />
       ) : null}
-
-      <ChapterModal
-        isLoading={isLoading}
-        chapter={(() => {
-          for (const volume of manga.volumes ?? []) {
-            for (const chapter of volume.chapters ?? []) {
-              if (chapter.id === selectedChapterId) {
-                return chapter.copy({ volume: volume });
-              }
-            }
-          }
-
-          return manga.chapters?.find((chapter) => chapter.id === selectedChapterId);
-        })()}
-        manga={manga}
-        onReadChange={(value) => {
-          if (!value) return;
-
-          const selectedChapter = manga.chapters?.find((chapter) => chapter.id === selectedChapterId);
-          if (!selectedChapter) return;
-
-          const previousUnread = findPreviousVolumesChapters(selectedChapter)
-            .filter((value) => value instanceof Volume
-              ? !value['volume-entry']
-              : !value['chapter-entry']
-            );
-
-          if (previousUnread.length > 0) {
-            setPreviousUnread(previousUnread);
-          }
-        }}
-        updating={selectedChapterId ? updating[selectedChapterId] : false}
-        onUpdatingChange={(value) => setUpdating((prev) => ({ ...prev, [selectedChapterId ?? '']: value }))}
-        onRequestClose={() => setSelectedChapterId(undefined)}
-        visible={!!selectedChapterId}
-      />
 
       <MarkPreviousAsReadModal
         previousUnread={previousUnread ?? []}
