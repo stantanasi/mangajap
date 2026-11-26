@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSeason } from './hooks/useSeason';
 
 type Props = {
+  animeId: string;
   seasonId: string;
 };
 
