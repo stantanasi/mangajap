@@ -122,7 +122,10 @@ export default function EpisodesTab({ isLoading, anime, style }: Props) {
               }
             }}
             updating={updating[item.id]}
-            onPress={() => setSelectedEpisodeId(item.id)}
+            onPress={() => router.navigate({
+              pathname: '/anime/[animeId]/episode/[episodeId]',
+              params: { animeId: anime.id, episodeId: item.id },
+            })}
             style={{
               marginHorizontal: 16,
             }}

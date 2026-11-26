@@ -144,6 +144,10 @@ export default function SeasonScreen(props: Props) {
               key={episode.id}
               isLoading={isLoading}
               episode={episode}
+              onPress={() => router.navigate({
+                pathname: '/anime/[animeId]/episode/[episodeId]',
+                params: { animeId: props.seasonId, episodeId: episode.id },
+              })}
             />
           ))}
 
