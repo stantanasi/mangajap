@@ -95,7 +95,10 @@ export default function EpisodesTab({ isLoading, anime, style }: Props) {
             onEpisodeUpdatingChange={(id, value) => setUpdating((prev) => ({ ...prev, [id]: value }))}
             expanded={expandedSeasons[season.id]}
             onExpandedChange={(value) => setExpandedSeasons((prev) => ({ ...prev, [season.id]: value }))}
-            onPress={() => setSelectedSeasonId(season.id)}
+            onPress={() => router.navigate({
+              pathname: '/anime/[animeId]/season/[seasonId]',
+              params: { animeId: anime.id, seasonId: season.id },
+            })}
             style={{
               marginTop: 5,
               marginHorizontal: 16,
