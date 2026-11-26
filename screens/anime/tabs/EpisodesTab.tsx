@@ -124,7 +124,6 @@ export default function EpisodesTab({ isLoading, anime, style }: Props) {
               }
             }}
             updating={updating[item.id]}
-            onUpdatingChange={(value) => setUpdating((prev) => ({ ...prev, [item.id]: value }))}
             onPress={() => setSelectedEpisodeId(item.id)}
             style={{
               marginHorizontal: 16,
