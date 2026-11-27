@@ -84,10 +84,12 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
+    padding: 2,
   },
   placeholderText: {
     color: '#6B7280',
     fontWeight: 'bold',
+    textAlign: 'center',
   },
   image: {
     width: '100%',
