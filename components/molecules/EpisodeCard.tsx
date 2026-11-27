@@ -1,17 +1,18 @@
 import Checkbox from '@/components/atoms/Checkbox';
+import Image from '@/components/atoms/Image';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { Episode, EpisodeEntry, User } from '@/models';
 import { useAppDispatch } from '@/redux/store';
 import notify from '@/utils/notify';
-import { Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 type Props = PressableProps & {
   isLoading: boolean;
   episode: Episode;
-  onWatchedChange?: (value: boolean) => void;
   updating?: boolean;
-  onUpdatingChange?: (value: boolean) => void;
+  onWatchedChange?: (value: boolean) => void;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -19,14 +20,17 @@ export default function EpisodeCard({
   isLoading,
   episode,
   onWatchedChange = () => { },
-  updating = false,
-  onUpdatingChange = () => { },
   style,
   ...props
 }: Props) {
   const dispatch = useAppDispatch();
   const { isOffline } = useAppContext();
   const { user } = useAuthContext();
+  const [updating, setUpdating] = useState(props.updating ?? false);
+
+  useEffect(() => {
+    setUpdating(props.updating ?? false);
+  }, [props.updating]);
 
   const updateEpisodeEntry = async (add: boolean) => {
     if (!user) return;
@@ -57,16 +61,28 @@ export default function EpisodeCard({
     >
       <Image
         source={{ uri: episode.poster ?? undefined }}
+        placeholder={`Ep. ${episode.number}`}
         style={styles.poster}
       />
 
-      <View style={{ flex: 1, padding: 10 }}>
+      <View style={{ flex: 1, gap: 3 }}>
         <Text style={styles.number}>
-          Episode {episode.number}
+          Épisode {episode.number}
         </Text>
 
-        <Text style={styles.title}>
-          {episode.title}
+        <Text numberOfLines={2} style={styles.title}>
+          {episode.title?.trim() || `Épisode ${episode.number}`}
+        </Text>
+
+        <Text style={styles.infos}>
+          {[
+            episode.airDate?.toLocaleDateString('fr-FR', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            }),
+            episode.runtime > 0 ? `${episode.runtime} min` : null,
+          ].filter((value) => !!value).join(' · ')}
         </Text>
       </View>
 
@@ -75,16 +91,13 @@ export default function EpisodeCard({
           value={!!episode['episode-entry']}
           onValueChange={(value) => {
             onWatchedChange(value);
-            onUpdatingChange(true);
+            setUpdating(true);
 
             updateEpisodeEntry(value)
               .catch((err) => notify.error('episode_entry_update', err))
-              .finally(() => onUpdatingChange(false));
+              .finally(() => setUpdating(false));
           }}
           loading={updating}
-          style={{
-            marginRight: 10,
-          }}
         />
       ) : null}
     </Pressable>
@@ -94,20 +107,34 @@ export default function EpisodeCard({
 const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 4,
+    backgroundColor: '#F9FAFB',
+    borderColor: '#F3F4F6',
+    borderRadius: 14,
+    borderWidth: 1,
     flexDirection: 'row',
-    overflow: 'hidden',
+    gap: 14,
+    padding: 12,
   },
   poster: {
-    width: 120,
-    height: '100%',
-    minHeight: 80,
-    backgroundColor: '#ccc',
+    width: 112,
+    aspectRatio: 16 / 9,
+    backgroundColor: '#E5E7EB',
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   number: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    color: '#d40e0e',
+    fontSize: 12,
+    fontWeight: '700',
   },
-  title: {},
+  title: {
+    color: '#111827',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  infos: {
+    color: '#6B7280',
+    fontSize: 12,
+    marginTop: 2,
+  },
 });

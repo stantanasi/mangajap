@@ -13,6 +13,7 @@ export interface ISeason {
   startDate: Date | null;
   endDate: Date | null;
   episodeCount: number;
+  rating: number | null;
   createdAt: Date;
   updatedAt: Date;
 
@@ -46,6 +47,8 @@ export const SeasonSchema = new Schema<ISeason>({
     },
 
     episodeCount: {},
+
+    rating: {},
 
     createdAt: {
       type: Date,
