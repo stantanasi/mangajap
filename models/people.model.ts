@@ -7,6 +7,10 @@ import Staff from './staff.model';
 export interface IPeople {
   name: string;
   portrait: string | null;
+  biography: string | null;
+  height: number | null;
+  birthday: Date | null;
+  deathday: Date | null;
   createdAt: Date;
   updatedAt: Date;
 
@@ -21,6 +25,24 @@ export const PeopleSchema = new Schema<IPeople>({
     name: {},
 
     portrait: {},
+
+    biography: {},
+
+    height: {},
+
+    birthday: {
+      type: Date,
+      transform: function (val) {
+        return val?.toISOString().slice(0, 10) ?? val;
+      },
+    },
+
+    deathday: {
+      type: Date,
+      transform: function (val) {
+        return val?.toISOString().slice(0, 10) ?? val;
+      },
+    },
 
     createdAt: {
       type: Date,
@@ -51,6 +73,23 @@ class People extends model<IPeople>(PeopleSchema) {
       dispatch(People.redux.actions.saveOne(people));
     },
   };
+
+
+  get age(): number | null {
+    if (!this.birthday) return null;
+
+    const date = this.deathday ?? new Date();
+
+    const years = date.getFullYear() - this.birthday.getFullYear();
+    const monthDiff = date.getMonth() - this.birthday.getMonth();
+    const dayDiff = date.getDate() - this.birthday.getDate();
+
+    if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+      return years - 1;
+    }
+
+    return years;
+  }
 }
 
 People.register('peoples');
