@@ -1,3 +1,4 @@
+import Divider from '@/components/atoms/Divider';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { Follow, User } from '@/models';
@@ -86,7 +87,7 @@ export default function Header({
           </Text>
         </Pressable>
 
-        <View style={styles.metaDivider} />
+        <Divider vertical />
 
         <Pressable
           onPress={() => router.navigate({
@@ -211,8 +212,4 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   metaLabel: {},
-  metaDivider: {
-    width: 1,
-    backgroundColor: '#ccc',
-  },
 });

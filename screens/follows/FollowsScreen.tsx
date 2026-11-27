@@ -1,9 +1,10 @@
+import Divider from '@/components/atoms/Divider';
 import RefreshControl from '@/components/atoms/RefreshControl';
 import Header from '@/components/molecules/Header';
 import UserCard from '@/components/molecules/UserCard';
 import LoadingScreen from '@/components/organisms/LoadingScreen';
 import { router } from 'expo-router';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFollows } from './hooks/useFollows';
 
@@ -45,23 +46,16 @@ export default function FollowsScreen(props: Props) {
                 params: { userId: user.id },
               })}
               style={{
-                marginHorizontal: 16,
+                paddingHorizontal: 16,
+                paddingVertical: 8,
               }}
             />
           );
         }}
-        ListHeaderComponent={() => <View style={{ height: 16 }} />}
-        ItemSeparatorComponent={() => (
-          <View
-            style={{
-              width: '100%',
-              height: 1,
-              backgroundColor: '#ccc',
-              marginVertical: 8,
-            }}
-          />
-        )}
-        ListFooterComponent={() => <View style={{ height: 16 }} />}
+        ItemSeparatorComponent={() => <Divider />}
+        contentContainerStyle={{
+          paddingVertical: 8,
+        }}
       />
 
       <RefreshControl refreshing={isLoading} />
