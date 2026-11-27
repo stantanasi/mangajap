@@ -166,7 +166,7 @@ export default function AboutTab({ isLoading, anime, style }: Props) {
               params: { animeId: anime.id },
             })}
             style={{
-              width: 130,
+              width: 110,
               alignItems: 'center',
               aspectRatio: 1 / 1,
               backgroundColor: '#ccc',
@@ -274,9 +274,10 @@ export default function AboutTab({ isLoading, anime, style }: Props) {
             })}
             style={{
               width: 130,
+              alignItems: 'center',
               aspectRatio: 2 / 3,
               backgroundColor: '#ccc',
-              alignItems: 'center',
+              borderRadius: 12,
               justifyContent: 'center',
               marginLeft: (anime.franchises?.length ?? 0) > 0 ? 10 : 0,
               marginRight: 16,

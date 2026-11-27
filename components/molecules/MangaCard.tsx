@@ -1,4 +1,5 @@
 import Checkbox from '@/components/atoms/Checkbox';
+import Image from '@/components/atoms/Image';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { Franchise, Manga, MangaEntry, Staff, User } from '@/models';
@@ -8,9 +9,7 @@ import { useAppDispatch } from '@/redux/store';
 import notify from '@/utils/notify';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { useState } from 'react';
-import { Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-
-type Variants = 'default' | 'horizontal';
+import { Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 type Props = PressableProps & {
   isLoading: boolean;
@@ -18,7 +17,7 @@ type Props = PressableProps & {
   franchise?: Franchise;
   staff?: Staff;
   showCheckbox?: boolean;
-  variant?: Variants;
+  variant?: 'default' | 'horizontal';
   editable?: boolean;
   style?: StyleProp<ViewStyle>;
 };
@@ -36,114 +35,80 @@ export default function MangaCard({
 }: Props) {
   const dispatch = useAppDispatch();
   const { isOffline } = useAppContext();
-  const { user } = useAuthContext();
+  const { isAuthenticated } = useAuthContext();
   const [isUpdating, setIsUpdating] = useState(false);
 
   const updateMangaEntry = async (add: boolean) => {
-    if (!user) return;
+    const entry = manga['manga-entry'] ?? new MangaEntry({
+      manga: manga,
+    });
+    entry.isAdd = add;
+    await entry.save();
 
-    if (manga['manga-entry']) {
-      manga['manga-entry'].isAdd = add;
-      await manga['manga-entry'].save();
-
-      MangaEntry.redux.sync(dispatch, manga['manga-entry'], {
-        user: new User({ id: user.id }),
-        manga: manga,
-      });
-    } else {
-      const mangaEntry = new MangaEntry({
-        isAdd: add,
-
-        user: new User({ id: user.id }),
-        manga: manga,
-      });
-      await mangaEntry.save();
-
-      MangaEntry.redux.sync(dispatch, mangaEntry, {
-        user: new User({ id: user.id }),
-        manga: manga,
-      });
-    }
+    MangaEntry.redux.sync(dispatch, entry, {
+      user: new User({ id: 'me' }),
+      manga: manga,
+    });
   };
+
+  const role = franchise ? FranchiseRole[franchise.role]
+    : staff ? StaffRole[staff.role]
+      : null;
 
   return (
     <Pressable
       {...props}
       style={[styles.base.container, styles[variant].container, style]}
     >
-      <View style={[styles.base.imageContainer, styles[variant].imageContainer]}>
+      <View>
         <Image
           source={{ uri: manga.poster ?? undefined }}
-          resizeMode="cover"
+          placeholder={manga.title}
           style={[styles.base.image, styles[variant].image]}
         />
 
         {editable ? (
-          <View
-            style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              top: 0,
-              alignItems: 'center',
-              backgroundColor: '#00000080',
-              justifyContent: 'center',
-            }}
-          >
+          <View style={styles.base.editOverlay}>
             <MaterialIcons
               name="edit"
               color="#fff"
-              size={24}
+              size={22}
             />
           </View>
         ) : null}
       </View>
 
-      <View style={[styles.base.infos, styles[variant].infos]}>
+      <View style={[styles.base.content, styles[variant].content]}>
         <Text
-          numberOfLines={2}
-          style={[styles.base.title, styles[variant].title, [{}]]}
+          numberOfLines={variant === 'default' && role ? 1 : 2}
+          style={[styles.base.title, styles[variant].title]}
         >
           {manga.title}
         </Text>
 
         {variant === 'horizontal' ? (
-          <>
-            <View style={{ alignItems: 'center', flexDirection: 'row', gap: 4 }}>
-              <MaterialIcons
-                name="menu-book"
-                color="#000"
-                size={20}
-              />
-
-              <Text>
-                Manga
-              </Text>
-            </View>
-
-            {manga.startDate ? (
-              <Text>
-                {manga.startDate.getFullYear()}
-              </Text>
-            ) : null}
-          </>
-        ) : null}
-
-        {franchise ? (
-          <Text style={[styles.base.role, styles[variant].role]}>
-            {FranchiseRole[franchise.role]}
+          <Text
+            numberOfLines={1}
+            style={styles.horizontal.meta}
+          >
+            {[
+              'Manga',
+              manga.startDate?.getFullYear(),
+            ].filter(Boolean).join(' · ')}
           </Text>
         ) : null}
 
-        {staff ? (
-          <Text style={[styles.base.role, styles[variant].role]}>
-            {StaffRole[staff.role]}
+        {role ? (
+          <Text
+            numberOfLines={1}
+            style={[styles.base.role, styles[variant].role]}
+          >
+            {role}
           </Text>
         ) : null}
       </View>
 
-      {!isOffline && !isLoading && user && showCheckbox ? (
+      {!isOffline && !isLoading && isAuthenticated && showCheckbox ? (
         <Checkbox
           value={manga['manga-entry']?.isAdd ?? false}
           onValueChange={(value) => {
@@ -164,18 +129,25 @@ export default function MangaCard({
 const styles = {
   base: StyleSheet.create({
     container: {},
-    imageContainer: {
-      aspectRatio: 2 / 3,
-      overflow: 'hidden',
-    },
     image: {
-      width: '100%',
-      height: '100%',
-      backgroundColor: '#ccc',
+      aspectRatio: 2 / 3,
+      borderRadius: 12,
     },
-    infos: {},
-    title: {},
-    role: {},
+    editOverlay: {
+      ...StyleSheet.absoluteFill,
+      alignItems: 'center',
+      backgroundColor: 'rgba(17, 24, 39, 0.55)',
+      borderRadius: 12,
+      justifyContent: 'center',
+    },
+    content: {},
+    title: {
+      color: '#111827',
+    },
+    role: {
+      color: '#6B7280',
+      fontSize: 12,
+    },
     checkbox: {},
   }),
 
@@ -183,45 +155,65 @@ const styles = {
     container: {
       width: 130,
     },
-    imageContainer: {
-      width: '100%',
-    },
     image: {},
-    infos: {},
+    content: {
+      gap: 2,
+      marginTop: 6,
+    },
     title: {
-      textAlign: 'center',
+      fontSize: 13,
+      fontWeight: '600',
     },
     role: {
-      color: '#888',
-      textAlign: 'center',
+      fontWeight: '500',
     },
     checkbox: {
       position: 'absolute',
-      top: 0,
-      right: 0,
-      margin: 4,
+      right: 6,
+      top: 6,
     },
   }),
 
   horizontal: StyleSheet.create({
     container: {
       alignItems: 'center',
+      backgroundColor: '#F9FAFB',
+      borderColor: '#F3F4F6',
+      borderRadius: 14,
+      borderWidth: 1,
       flexDirection: 'row',
+      gap: 12,
+      padding: 8,
     },
-    imageContainer: {
-      width: 80,
+    image: {
+      borderRadius: 10,
+      width: 72,
     },
-    image: {},
-    infos: {
+    content: {
       flex: 1,
-      gap: 3,
-      padding: 10,
     },
     title: {
-      fontSize: 16,
-      fontWeight: 'bold',
+      fontSize: 15,
+      fontWeight: '700',
+      lineHeight: 20,
     },
-    role: {},
+    meta: {
+      color: '#6B7280',
+      fontSize: 12,
+      fontWeight: '500',
+      marginTop: 4,
+    },
+    role: {
+      alignSelf: 'flex-start',
+      backgroundColor: '#F3F4F6',
+      borderRadius: 999,
+      color: '#374151',
+      fontSize: 11,
+      fontWeight: '600',
+      marginTop: 8,
+      paddingHorizontal: 8,
+      paddingVertical: 2,
+    },
     checkbox: {},
   }),
-} satisfies Record<'base' | Variants, Record<string, any>>;
+} satisfies Record<'base' | NonNullable<Props['variant']>, Record<string, any>>;
