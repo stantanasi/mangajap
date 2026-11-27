@@ -1,4 +1,5 @@
 import Checkbox from '@/components/atoms/Checkbox';
+import Image from '@/components/atoms/Image';
 import ProgressBar from '@/components/atoms/ProgressBar';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
@@ -6,7 +7,7 @@ import { Chapter, ChapterEntry, User, Volume, VolumeEntry } from '@/models';
 import { useAppDispatch } from '@/redux/store';
 import notify from '@/utils/notify';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
-import { Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 type Props = PressableProps & {
   isLoading: boolean;
@@ -34,7 +35,7 @@ export default function VolumeCard({
 }: Props) {
   const dispatch = useAppDispatch();
   const { isOffline } = useAppContext();
-  const { user } = useAuthContext();
+  const { isAuthenticated, user } = useAuthContext();
 
   const updateVolumeEntry = async (add: boolean) => {
     if (!user) return;
@@ -91,49 +92,70 @@ export default function VolumeCard({
       {...props}
       style={[styles.container, style]}
     >
+      <Image
+        source={{ uri: volume.cover ?? undefined }}
+        placeholder={`T${volume.number}`}
+        style={styles.cover}
+      />
+
+      <View style={styles.content}>
+        <Text
+          numberOfLines={1}
+          style={styles.number}
+        >
+          Tome {volume.number}
+        </Text>
+
+        {volume.title ? (
+          <Text
+            numberOfLines={1}
+            style={styles.title}
+          >
+            {volume.title}
+          </Text>
+        ) : null}
+
+        <Text
+          numberOfLines={1}
+          style={styles.meta}
+        >
+          {[
+            `${isAuthenticated ? `${volume.chapterReadCount} / ` : ''}${volume.chapterCount} ${volume.chapterCount > 1 ? 'chapitres' : 'chapitre'}`,
+            volume.publishedDate?.toLocaleDateString('fr-FR', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+              timeZone: 'UTC',
+            }),
+          ].filter(Boolean).join(' · ')}
+        </Text>
+
+        {isAuthenticated ? (
+          <ProgressBar
+            progress={volume.progress}
+            style={styles.progress}
+          />
+        ) : null}
+      </View>
+
       <View
         style={{
           alignItems: 'center',
           flexDirection: 'row',
+          gap: 8,
         }}
       >
-        <Image
-          source={{ uri: volume.cover ?? undefined }}
-          resizeMode="cover"
-          style={styles.cover}
-        />
-
-        <View style={{ flex: 1, padding: 10 }}>
-          <Text style={styles.number}>
-            Tome {volume.number}
-          </Text>
-
-          <Text style={styles.published}>
-            {volume.publishedDate?.toLocaleDateString()}
-          </Text>
-
-          <Text style={styles.title}>
-            {volume.title}
-          </Text>
-        </View>
-
         <MaterialIcons
           name={expanded ? 'keyboard-arrow-up' : 'keyboard-arrow-down'}
-          size={24}
-          color="black"
+          size={20}
+          color="#374151"
           onPress={() => onExpandedChange(!expanded)}
           style={{
-            marginRight: 14,
+            backgroundColor: '#F3F4F6',
+            borderRadius: 999,
+            padding: 5,
           }}
         />
-
-        <Text
-          style={{
-            marginRight: 12,
-          }}
-        >
-          {volume.chapterReadCount} / {volume.chapterCount}
-        </Text>
 
         {!isOffline && !isLoading && user ? (
           <Checkbox
@@ -147,40 +169,50 @@ export default function VolumeCard({
                 .finally(() => onUpdatingChange(false));
             }}
             loading={updating}
-            style={{
-              marginRight: 10,
-            }}
           />
         ) : null}
       </View>
-
-      <ProgressBar
-        progress={volume.progress}
-      />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
-    borderRadius: 4,
-    overflow: 'hidden',
+    alignItems: 'center',
+    backgroundColor: '#F9FAFB',
+    borderColor: '#F3F4F6',
+    borderRadius: 14,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 12,
+    padding: 8,
   },
   cover: {
-    width: 90,
+    width: 80,
     aspectRatio: 2 / 3,
-    backgroundColor: '#ccc',
+    borderRadius: 10,
   },
-  published: {
-    color: '#888',
-    fontSize: 12,
+  content: {
+    flex: 1,
+    gap: 3,
   },
   number: {
-    fontSize: 16,
-    fontWeight: 'bold',
+    color: '#111827',
+    fontSize: 15,
+    fontWeight: '700',
   },
   title: {
+    color: '#374151',
+    fontSize: 13,
+    fontWeight: '500',
+  },
+  meta: {
+    color: '#6B7280',
+    fontSize: 12,
+    fontWeight: '500',
+  },
+  progress: {
+    borderRadius: 999,
     marginTop: 4,
   },
 });
