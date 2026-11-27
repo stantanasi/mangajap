@@ -1,14 +1,13 @@
+import Image from '@/components/atoms/Image';
 import { People, Staff } from '@/models';
 import { StaffRole } from '@/models/staff.model';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
-import { Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-
-type Variants = 'default' | 'horizontal';
+import { Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 type Props = PressableProps & {
   people: People;
   staff?: Staff;
-  variant?: Variants;
+  variant?: 'default' | 'horizontal';
   editable?: boolean;
   style?: StyleProp<ViewStyle>;
 };
@@ -21,47 +20,58 @@ export default function PeopleCard({
   style,
   ...props
 }: Props) {
+  const role = staff ? StaffRole[staff.role] : null;
+
   return (
     <Pressable
       {...props}
       style={[styles.base.container, styles[variant].container, style]}
     >
-      <View style={[styles.base.imageContainer, styles[variant].imageContainer]}>
+      <View>
         <Image
           source={{ uri: people.portrait ?? undefined }}
+          placeholder={people.name
+            .split(' ')
+            .map((part) => part[0])
+            .join('')
+            .toUpperCase()}
           style={[styles.base.image, styles[variant].image]}
         />
 
         {editable ? (
-          <View
-            style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              top: 0,
-              alignItems: 'center',
-              backgroundColor: '#00000080',
-              justifyContent: 'center',
-            }}
-          >
+          <View style={styles.base.editOverlay}>
             <MaterialIcons
               name="edit"
               color="#fff"
-              size={24}
+              size={22}
             />
           </View>
         ) : null}
       </View>
 
-      <View style={[styles.base.infos, styles[variant].infos]}>
-        <Text style={[styles.base.name, styles[variant].name]}>
+      <View style={[styles.base.content, styles[variant].content]}>
+        <Text
+          numberOfLines={variant === 'default' && role ? 1 : 2}
+          style={[styles.base.name, styles[variant].name]}
+        >
           {people.name}
         </Text>
 
-        {staff ? (
-          <Text style={[styles.base.role, styles[variant].role]}>
-            {StaffRole[staff.role]}
+        {variant === 'horizontal' ? (
+          <Text
+            numberOfLines={1}
+            style={styles.horizontal.meta}
+          >
+            Personnalité
+          </Text>
+        ) : null}
+
+        {role ? (
+          <Text
+            numberOfLines={1}
+            style={[styles.base.role, styles[variant].role]}
+          >
+            {role}
           </Text>
         ) : null}
       </View>
@@ -74,61 +84,89 @@ const styles = {
     container: {
       alignItems: 'center',
     },
-    imageContainer: {
-      aspectRatio: 1 / 1,
-      borderRadius: 360,
-      overflow: 'hidden',
-    },
     image: {
-      backgroundColor: '#ccc',
+      aspectRatio: 1 / 1,
+      borderColor: '#E5E7EB',
+      borderRadius: 999,
+      borderWidth: 1.5,
     },
-    infos: {},
-    name: {},
-    role: {},
+    editOverlay: {
+      ...StyleSheet.absoluteFill,
+      alignItems: 'center',
+      backgroundColor: 'rgba(17, 24, 39, 0.55)',
+      borderRadius: 999,
+      justifyContent: 'center',
+    },
+    content: {},
+    name: {
+      color: '#111827',
+    },
+    role: {
+      color: '#6B7280',
+      fontSize: 12,
+    },
   }),
 
   default: StyleSheet.create({
     container: {
-      width: 130,
-    },
-    imageContainer: {
-      width: '100%',
+      width: 110,
     },
     image: {
-      width: '100%',
-      height: '100%',
+      width: 110,
     },
-    infos: {
+    content: {
       alignItems: 'center',
+      gap: 2,
+      marginTop: 8,
     },
     name: {
+      fontSize: 13,
+      fontWeight: '600',
       textAlign: 'center',
     },
     role: {
-      color: '#888',
+      fontWeight: '500',
       textAlign: 'center',
     },
   }),
 
   horizontal: StyleSheet.create({
     container: {
+      backgroundColor: '#F9FAFB',
+      borderColor: '#F3F4F6',
+      borderRadius: 14,
+      borderWidth: 1,
       flexDirection: 'row',
-    },
-    imageContainer: {
-      width: 80,
+      gap: 12,
+      padding: 8,
     },
     image: {
-      width: '100%',
-      height: '100%',
+      width: 64,
     },
-    infos: {
+    content: {
       flex: 1,
-      padding: 10,
     },
     name: {
-      fontSize: 16,
-      fontWeight: 'bold',
+      fontSize: 15,
+      fontWeight: '700',
+      lineHeight: 20,
     },
-    role: {},
+    meta: {
+      color: '#6B7280',
+      fontSize: 12,
+      fontWeight: '500',
+      marginTop: 4,
+    },
+    role: {
+      alignSelf: 'flex-start',
+      backgroundColor: '#F3F4F6',
+      borderRadius: 999,
+      color: '#374151',
+      fontSize: 11,
+      fontWeight: '600',
+      marginTop: 6,
+      paddingHorizontal: 8,
+      paddingVertical: 2,
+    },
   }),
-} satisfies Record<'base' | Variants, Record<string, any>>;
+} satisfies Record<'base' | NonNullable<Props['variant']>, Record<string, any>>;
