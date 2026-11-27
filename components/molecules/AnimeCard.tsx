@@ -1,8 +1,9 @@
 import Checkbox from '@/components/atoms/Checkbox';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
-import { Anime, AnimeEntry, Franchise, User } from '@/models';
+import { Anime, AnimeEntry, Franchise, Staff, User } from '@/models';
 import { FranchiseRole } from '@/models/franchise.model';
+import { StaffRole } from '@/models/staff.model';
 import { useAppDispatch } from '@/redux/store';
 import notify from '@/utils/notify';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
@@ -15,6 +16,7 @@ type Props = PressableProps & {
   isLoading: boolean;
   anime: Anime;
   franchise?: Franchise;
+  staff?: Staff;
   showCheckbox?: boolean;
   variant?: Variants;
   editable?: boolean;
@@ -25,6 +27,7 @@ export default function AnimeCard({
   isLoading,
   anime,
   franchise,
+  staff,
   showCheckbox = true,
   variant = 'default',
   editable = false,
@@ -130,6 +133,12 @@ export default function AnimeCard({
         {franchise ? (
           <Text style={[styles.base.role, styles[variant].role]}>
             {FranchiseRole[franchise.role]}
+          </Text>
+        ) : null}
+
+        {staff ? (
+          <Text style={[styles.base.role, styles[variant].role]}>
+            {StaffRole[staff.role]}
           </Text>
         ) : null}
       </View>

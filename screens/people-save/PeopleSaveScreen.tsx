@@ -1,4 +1,6 @@
+import DateInput from '@/components/atoms/DateInput';
 import ImageInput from '@/components/atoms/ImageInput';
+import NumberInput from '@/components/atoms/NumberInput';
 import RefreshControl from '@/components/atoms/RefreshControl';
 import TextInput from '@/components/atoms/TextInput';
 import Header from '@/components/molecules/Header';
@@ -97,6 +99,47 @@ export default function PeopleSaveScreen(props: Props) {
           onChangeText={(text) => setForm((prev) => ({
             ...prev,
             name: text,
+          }))}
+          style={styles.input}
+        />
+
+        <TextInput
+          label="Biographie"
+          value={form.biography ?? ''}
+          onChangeText={(text) => setForm((prev) => ({
+            ...prev,
+            biography: text,
+          }))}
+          multiline
+          style={styles.input}
+        />
+
+        <NumberInput
+          label="Taille (cm)"
+          value={form.height ?? 0}
+          onValueChange={(value) => setForm((prev) => ({
+            ...prev,
+            height: value,
+          }))}
+          style={styles.input}
+        />
+
+        <DateInput
+          label="Date de naissance"
+          value={form.birthday ?? undefined}
+          onValueChange={(value) => setForm((prev) => ({
+            ...prev,
+            birthday: value,
+          }))}
+          style={styles.input}
+        />
+
+        <DateInput
+          label="Date de décès"
+          value={form.deathday ?? undefined}
+          onValueChange={(value) => setForm((prev) => ({
+            ...prev,
+            deathday: value,
           }))}
           style={styles.input}
         />
