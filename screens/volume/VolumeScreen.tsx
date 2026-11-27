@@ -164,6 +164,7 @@ export default function VolumeScreen(props: Props) {
               day: 'numeric',
               month: 'long',
               year: 'numeric',
+              timeZone: 'UTC',
             }),
             `${volume.chapterCount} chapitre${volume.chapterCount > 1 ? 's' : ''}`,
             volume.startChapter !== null && volume.endChapter !== null

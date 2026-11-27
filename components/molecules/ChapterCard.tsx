@@ -79,6 +79,7 @@ export default function ChapterCard({
             day: 'numeric',
             month: 'long',
             year: 'numeric',
+            timeZone: 'UTC',
           })}
         </Text>
       </View>

@@ -82,16 +82,19 @@ export default function SeasonScreen(props: Props) {
                 day: 'numeric',
                 month: 'long',
                 year: 'numeric',
+                timeZone: 'UTC',
               })} au ${season.endDate.toLocaleDateString('fr-FR', {
                 day: 'numeric',
                 month: 'long',
                 year: 'numeric',
+                timeZone: 'UTC',
               })}`
               : season.startDate
                 ? `Depuis le ${season.startDate.toLocaleDateString('fr-FR', {
                   day: 'numeric',
                   month: 'long',
                   year: 'numeric',
+                  timeZone: 'UTC',
                 })}`
                 : null,
             `${season.episodeCount} épisode${season.episodeCount > 1 ? 's' : ''}`,

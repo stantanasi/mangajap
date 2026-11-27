@@ -136,6 +136,7 @@ export default function ChapterScreen(props: Props) {
               day: 'numeric',
               month: 'long',
               year: 'numeric',
+              timeZone: 'UTC',
             }),
           ].filter((value) => !!value).join(' · ')}
         </Text>

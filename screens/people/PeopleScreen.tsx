@@ -41,6 +41,7 @@ export default function PeopleScreen(props: Props) {
         day: 'numeric',
         month: 'short',
         year: 'numeric',
+        timeZone: 'UTC',
       }),
     } : null,
     !people.deathday && people.age ? {
@@ -53,6 +54,7 @@ export default function PeopleScreen(props: Props) {
         day: 'numeric',
         month: 'short',
         year: 'numeric',
+        timeZone: 'UTC',
       })}${people.age ? ` (${people.age})` : ''}`,
     } : null,
   ].filter((item) => !!item);

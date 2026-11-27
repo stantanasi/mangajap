@@ -135,6 +135,7 @@ export default function EpisodeScreen(props: Props) {
               day: 'numeric',
               month: 'long',
               year: 'numeric',
+              timeZone: 'UTC',
             }),
             episode.runtime > 0 ? `${episode.runtime} min` : null,
           ].filter((value) => !!value).join(' · ')}
