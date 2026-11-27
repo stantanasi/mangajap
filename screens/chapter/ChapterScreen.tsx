@@ -2,8 +2,8 @@ import Button from '@/components/atoms/Button';
 import DateTimePicker from '@/components/atoms/DateTimePicker';
 import Image from '@/components/atoms/Image';
 import RefreshControl from '@/components/atoms/RefreshControl';
+import SectionHeader from '@/components/atoms/SectionHeader';
 import Header from '@/components/molecules/Header';
-import SectionHeader from '@/components/molecules/SectionHeader';
 import LoadingScreen from '@/components/organisms/LoadingScreen';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
@@ -87,7 +87,7 @@ export default function ChapterScreen(props: Props) {
     <SafeAreaView style={styles.container}>
       <Header
         title={chapter.manga?.title}
-        
+
         menuItems={!isOffline && !isLoading && isAuthenticated ? [
           {
             icon: 'edit',
