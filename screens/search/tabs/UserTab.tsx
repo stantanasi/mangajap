@@ -31,37 +31,24 @@ export default function UserTab({ isLoading, list, onLoadMore, hasMore, style }:
               pathname: '/profile/[userId]',
               params: { userId: item.id }
             })}
-            style={{
-              marginHorizontal: 16,
-            }}
           />
         )}
-        ListHeaderComponent={() => <View style={{ height: 16 }} />}
-        ItemSeparatorComponent={() => (
-          <View
+        ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
+        ListFooterComponent={() => hasMore ? (
+          <ActivityIndicator
+            animating
+            color="#000"
             style={{
-              width: '100%',
-              height: 1,
-              backgroundColor: '#ccc',
-              marginVertical: 8,
+              marginTop: 12,
             }}
           />
-        )}
-        ListFooterComponent={() => (
-          hasMore ? (
-            <View style={{ marginVertical: 12 }}>
-              <ActivityIndicator
-                animating
-                color="#000"
-              />
-            </View>
-          ) : (
-            <View style={{ height: 16 }} />
-          )
-        )}
+        ) : null}
         keyboardShouldPersistTaps="always"
         onEndReached={() => onLoadMore()}
         onEndReachedThreshold={0.5}
+        contentContainerStyle={{
+          padding: 16,
+        }}
       />
     </View>
   );
