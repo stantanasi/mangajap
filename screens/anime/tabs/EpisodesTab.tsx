@@ -5,7 +5,6 @@ import Tabs from '@/components/organisms/Tabs';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { Anime, Episode, Season } from '@/models';
-import EpisodeModal from '@/screens/anime/modals/EpisodeModal';
 import MarkPreviousAsWatchedModal from '@/screens/anime/modals/MarkPreviousAsWatchedModal';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -22,7 +21,6 @@ export default function EpisodesTab({ isLoading, anime, style }: Props) {
   const { user } = useAuthContext();
   const [expandedSeasons, setExpandedSeasons] = useState<{ [seasonId: string]: boolean; }>({});
   const [updating, setUpdating] = useState<{ [id: string]: boolean; }>({});
-  const [selectedEpisodeId, setSelectedEpisodeId] = useState<string>();
   const [previousUnwatched, setPreviousUnwatched] = useState<(Season | Episode)[]>();
 
   const sections = useMemo(() => {
@@ -122,7 +120,10 @@ export default function EpisodesTab({ isLoading, anime, style }: Props) {
               }
             }}
             updating={updating[item.id]}
-            onPress={() => setSelectedEpisodeId(item.id)}
+            onPress={() => router.navigate({
+              pathname: '/anime/[animeId]/episode/[episodeId]',
+              params: { animeId: anime.id, episodeId: item.id },
+            })}
             style={{
               marginHorizontal: 16,
             }}
@@ -159,42 +160,6 @@ export default function EpisodesTab({ isLoading, anime, style }: Props) {
           ]}
         />
       ) : null}
-
-      <EpisodeModal
-        isLoading={isLoading}
-        episode={(() => {
-          for (const season of anime.seasons ?? []) {
-            for (const episode of season.episodes ?? []) {
-              if (episode.id === selectedEpisodeId) {
-                return episode.copy({ season: season });
-              }
-            }
-          }
-        })()}
-        anime={anime}
-        onWatchedChange={(value) => {
-          if (!value) return;
-
-          const selectedEpisode = anime.seasons
-            ?.flatMap((season) => season.episodes ?? [])
-            .find((episode) => episode.id === selectedEpisodeId);
-          if (!selectedEpisode) return;
-
-          const previousUnwatched = findPreviousSeasonsEpisodes(selectedEpisode)
-            .filter((value) => value instanceof Season
-              ? value.episodes?.some((e) => !e['episode-entry'])
-              : !value['episode-entry']
-            );
-
-          if (previousUnwatched.length > 0) {
-            setPreviousUnwatched(previousUnwatched);
-          }
-        }}
-        updating={selectedEpisodeId ? updating[selectedEpisodeId] : false}
-        onUpdatingChange={(value) => setUpdating((prev) => ({ ...prev, [selectedEpisodeId ?? '']: value }))}
-        onRequestClose={() => setSelectedEpisodeId(undefined)}
-        visible={!!selectedEpisodeId}
-      />
 
       <MarkPreviousAsWatchedModal
         previousUnwatched={previousUnwatched ?? []}
