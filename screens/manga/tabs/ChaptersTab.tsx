@@ -98,13 +98,9 @@ export default function ChaptersTab({ isLoading, manga, style }: Props) {
               pathname: '/manga/[mangaId]/volume/[volumeId]',
               params: { mangaId: manga.id, volumeId: volume.id },
             })}
-            style={{
-              marginTop: 5,
-              marginHorizontal: 16,
-            }}
           />
         )}
-        renderSectionFooter={() => <View style={{ height: 5 }} />}
+        renderSectionFooter={() => <View style={{ height: 10 }} />}
         renderItem={({ item, section: { volume } }) => (
           <ChapterCard
             isLoading={isLoading}
@@ -127,16 +123,13 @@ export default function ChaptersTab({ isLoading, manga, style }: Props) {
               pathname: '/manga/[mangaId]/chapter/[chapterId]',
               params: { mangaId: manga.id, chapterId: item.id },
             })}
-            style={{
-              marginHorizontal: 16,
-            }}
           />
         )}
         SectionSeparatorComponent={() => <View style={{ height: 10 }} />}
         ItemSeparatorComponent={() => <View style={{ height: 6 }} />}
         removeClippedSubviews
         contentContainerStyle={{
-          paddingVertical: 11,
+          padding: 16,
         }}
       />
 

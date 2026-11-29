@@ -2,12 +2,10 @@ import ProgressBar from '@/components/atoms/ProgressBar';
 import RefreshControl from '@/components/atoms/RefreshControl';
 import LoadingScreen from '@/components/organisms/LoadingScreen';
 import Tabs from '@/components/organisms/Tabs';
-import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { router } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import AddMangaButton from './components/AddMangaButton';
 import { useManga } from './hooks/useManga';
 import AboutTab from './tabs/AboutTab';
 import ChaptersTab from './tabs/ChaptersTab';
@@ -17,8 +15,7 @@ type Props = {
 };
 
 export default function MangaScreen(props: Props) {
-  const { isOffline } = useAppContext();
-  const { user } = useAuthContext();
+  const { isAuthenticated } = useAuthContext();
   const { isLoading, manga } = useManga(props);
 
   if (!manga) {
@@ -31,7 +28,7 @@ export default function MangaScreen(props: Props) {
     <SafeAreaView style={styles.container}>
       <Tabs.Container
         title={manga.title}
-        menuItems={!isOffline && !isLoading && user ? [
+        menuItems={isAuthenticated ? [
           {
             icon: 'edit',
             onPress: () => router.navigate({
@@ -41,7 +38,7 @@ export default function MangaScreen(props: Props) {
           },
         ] : []}
         TabBarComponent={(props) => (<>
-          <ProgressBar progress={manga.progress} />
+          {isAuthenticated ? <ProgressBar progress={manga.progress} /> : null}
           <Tabs.Bar {...props} />
         </>)}
       >
@@ -59,12 +56,6 @@ export default function MangaScreen(props: Props) {
           />
         </Tabs.Tab>
       </Tabs.Container>
-
-      {!isOffline && !isLoading && user && !manga['manga-entry']?.isAdd ? (
-        <AddMangaButton
-          manga={manga}
-        />
-      ) : null}
 
       <RefreshControl refreshing={isLoading} />
     </SafeAreaView>
