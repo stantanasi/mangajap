@@ -2,12 +2,10 @@ import ProgressBar from '@/components/atoms/ProgressBar';
 import RefreshControl from '@/components/atoms/RefreshControl';
 import LoadingScreen from '@/components/organisms/LoadingScreen';
 import Tabs from '@/components/organisms/Tabs';
-import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { router } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import AddAnimeButton from './components/AddAnimeButton';
 import { useAnime } from './hooks/useAnime';
 import AboutTab from './tabs/AboutTab';
 import EpisodesTab from './tabs/EpisodesTab';
@@ -17,8 +15,7 @@ type Props = {
 };
 
 export default function AnimeScreen(props: Props) {
-  const { isOffline } = useAppContext();
-  const { user } = useAuthContext();
+  const { isAuthenticated } = useAuthContext();
   const { isLoading, anime } = useAnime(props);
 
   if (!anime) {
@@ -31,7 +28,7 @@ export default function AnimeScreen(props: Props) {
     <SafeAreaView style={styles.container}>
       <Tabs.Container
         title={anime.title}
-        menuItems={!isOffline && !isLoading && user ? [
+        menuItems={isAuthenticated ? [
           {
             icon: 'edit',
             onPress: () => router.navigate({
@@ -41,7 +38,7 @@ export default function AnimeScreen(props: Props) {
           },
         ] : []}
         TabBarComponent={(props) => (<>
-          <ProgressBar progress={anime.progress} />
+          {isAuthenticated ? <ProgressBar progress={anime.progress} /> : null}
           <Tabs.Bar {...props} />
         </>)}
       >
@@ -59,12 +56,6 @@ export default function AnimeScreen(props: Props) {
           />
         </Tabs.Tab>
       </Tabs.Container>
-
-      {!isOffline && !isLoading && user && !anime['anime-entry']?.isAdd ? (
-        <AddAnimeButton
-          anime={anime}
-        />
-      ) : null}
 
       <RefreshControl refreshing={isLoading} />
     </SafeAreaView>

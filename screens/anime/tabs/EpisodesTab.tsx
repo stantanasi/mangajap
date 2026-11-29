@@ -95,13 +95,9 @@ export default function EpisodesTab({ isLoading, anime, style }: Props) {
               pathname: '/anime/[animeId]/season/[seasonId]',
               params: { animeId: anime.id, seasonId: season.id },
             })}
-            style={{
-              marginTop: 5,
-              marginHorizontal: 16,
-            }}
           />
         )}
-        renderSectionFooter={() => <View style={{ height: 5 }} />}
+        renderSectionFooter={() => <View style={{ height: 10 }} />}
         renderItem={({ item, section: { season } }) => (
           <EpisodeCard
             isLoading={isLoading}
@@ -124,16 +120,13 @@ export default function EpisodesTab({ isLoading, anime, style }: Props) {
               pathname: '/anime/[animeId]/episode/[episodeId]',
               params: { animeId: anime.id, episodeId: item.id },
             })}
-            style={{
-              marginHorizontal: 16,
-            }}
           />
         )}
         SectionSeparatorComponent={() => <View style={{ height: 10 }} />}
         ItemSeparatorComponent={() => <View style={{ height: 6 }} />}
         removeClippedSubviews
         contentContainerStyle={{
-          paddingVertical: 11,
+          padding: 16,
         }}
       />
 
