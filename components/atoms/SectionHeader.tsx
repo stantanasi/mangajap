@@ -7,6 +7,12 @@ type Props = {
   subtitle?: string;
   count?: number;
   onSeeAll?: () => void;
+  actions?: {
+    icon: ComponentProps<typeof MaterialIcons>['name'];
+    onPress?: () => void;
+    active?: boolean;
+    disabled?: boolean;
+  }[];
   style?: StyleProp<ViewStyle>;
 };
 
@@ -15,6 +21,7 @@ export default function SectionHeader({
   subtitle,
   count,
   onSeeAll,
+  actions = [],
   style,
 }: Props) {
   return (
@@ -45,32 +52,61 @@ export default function SectionHeader({
         ) : null}
       </View>
 
-      {onSeeAll ? (
-        <Pressable
-          onPress={onSeeAll}
+      {onSeeAll || actions.length > 0 ? (
+        <View
           style={{
             alignItems: 'center',
             flexDirection: 'row',
-            gap: 2,
-            paddingVertical: 4,
+            gap: 8,
           }}
         >
-          <Text
-            style={{
-              color: '#d40e0e',
-              fontSize: 13,
-              fontWeight: '700',
-            }}
-          >
-            Voir tout
-          </Text>
+          {onSeeAll ? (
+            <Pressable
+              onPress={onSeeAll}
+              style={{
+                alignItems: 'center',
+                flexDirection: 'row',
+                gap: 2,
+                paddingVertical: 4,
+              }}
+            >
+              <Text
+                style={{
+                  color: '#d40e0e',
+                  fontSize: 13,
+                  fontWeight: '700',
+                }}
+              >
+                Voir tout
+              </Text>
 
-          <MaterialIcons
-            name="keyboard-arrow-right"
-            size={18}
-            color="#d40e0e"
-          />
-        </Pressable>
+              <MaterialIcons
+                name="keyboard-arrow-right"
+                size={18}
+                color="#d40e0e"
+              />
+            </Pressable>
+          ) : null}
+
+          {actions.map((action, index) => (
+            <MaterialIcons
+              key={`${action.icon}-${index}`}
+              name={action.icon}
+              size={18}
+              color={action.active ? '#F9FAFB' : '#111827'}
+              disabled={action.disabled}
+              onPress={action.onPress}
+              style={{
+                alignItems: 'center',
+                backgroundColor: action.active ? '#111827' : '#F9FAFB',
+                borderRadius: 999,
+                justifyContent: 'center',
+                opacity: action.disabled ? 0.4 : 1,
+                padding: 8,
+              }}
+            />
+          ))}
+        </View>
       ) : null}
     </View>
   );
