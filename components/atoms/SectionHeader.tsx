@@ -1,9 +1,12 @@
-import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { MaterialIcons } from '@react-native-vector-icons/material-icons';
+import { ComponentProps } from 'react';
+import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 type Props = {
   title: string;
   subtitle?: string;
   count?: number;
+  onSeeAll?: () => void;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -11,27 +14,64 @@ export default function SectionHeader({
   title,
   subtitle,
   count,
+  onSeeAll,
   style,
 }: Props) {
   return (
     <View style={[styles.container, style]}>
-      <View style={{ gap: 1 }}>
-        <Text style={styles.title}>
-          {title}
-        </Text>
+      <View style={{ flex: 1, gap: 2 }}>
+        <View
+          style={{
+            alignItems: 'center',
+            flexDirection: 'row',
+            gap: 8,
+          }}
+        >
+          <Text numberOfLines={1} style={styles.title}>
+            {title}
+          </Text>
 
-        {subtitle && (
+          {count !== undefined ? (
+            <Text style={styles.count}>
+              {count}
+            </Text>
+          ) : null}
+        </View>
+
+        {subtitle ? (
           <Text style={styles.subtitle}>
             {subtitle}
           </Text>
-        )}
+        ) : null}
       </View>
 
-      {count && (
-        <Text style={styles.count}>
-          {count}
-        </Text>
-      )}
+      {onSeeAll ? (
+        <Pressable
+          onPress={onSeeAll}
+          style={{
+            alignItems: 'center',
+            flexDirection: 'row',
+            gap: 2,
+            paddingVertical: 4,
+          }}
+        >
+          <Text
+            style={{
+              color: '#d40e0e',
+              fontSize: 13,
+              fontWeight: '700',
+            }}
+          >
+            Voir tout
+          </Text>
+
+          <MaterialIcons
+            name="keyboard-arrow-right"
+            size={18}
+            color="#d40e0e"
+          />
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -40,7 +80,7 @@ const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 6,
+    gap: 12,
     justifyContent: 'space-between',
   },
   title: {
@@ -54,7 +94,7 @@ const styles = StyleSheet.create({
   },
   count: {
     backgroundColor: 'rgba(212, 14, 14, 0.1)',
-    borderRadius: 360,
+    borderRadius: 999,
     color: '#d40e0e',
     fontSize: 12,
     fontWeight: '700',
