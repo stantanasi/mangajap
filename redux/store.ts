@@ -19,7 +19,7 @@ import { IUser } from '@/models/user.model';
 import { IVolumeEntry } from '@/models/volume-entry.model';
 import { IVolume } from '@/models/volume.model';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { combineReducers, configureStore, createAction, UnknownAction } from '@reduxjs/toolkit';
 import { Json, JsonApiIdentifier } from '@stantanasi/jsonapi-client';
 import { useDispatch, useSelector } from 'react-redux';
 import { persistReducer, persistStore } from 'redux-persist';
@@ -38,6 +38,8 @@ export type State<DocType> = {
   };
 };
 
+
+export const resetStore = createAction('app/resetStore');
 
 export const slices = {
   anime: createModelSlice<IAnime>('anime', [
@@ -160,7 +162,17 @@ export const reducers = Object.fromEntries(
   Object.entries(slices).map(([key, slice]) => [key, slice.reducer])
 ) as { [K in keyof typeof slices]: typeof slices[K]['reducer'] };
 
-const rootReducer = combineReducers(reducers);
+const appReducer = combineReducers(reducers);
+
+const rootReducer = (
+  state: ReturnType<typeof appReducer> | undefined,
+  action: UnknownAction,
+) => {
+  if (resetStore.match(action)) {
+    return appReducer(undefined, action);
+  }
+  return appReducer(state, action);
+};
 
 const persistConfig = {
   key: 'mangajap:root',
