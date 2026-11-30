@@ -26,7 +26,7 @@ export interface IManga {
   endDate: Date | null;
   volumeCount: number;
   chapterCount: number;
-  averageRating: number | null;
+  rating: number | null;
   userCount: number;
   favoritesCount: number;
   reviewCount: number;
@@ -81,7 +81,7 @@ export const MangaSchema = new Schema<IManga>({
 
     chapterCount: {},
 
-    averageRating: {},
+    rating: {},
 
     userCount: {},
 

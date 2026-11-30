@@ -54,7 +54,7 @@ export default function AboutTab({ isLoading, anime, style }: Props) {
             style={{ alignSelf: 'center' }}
           />
           <Text style={{ color: '#666' }}>
-            {anime.averageRating?.toFixed(1) ?? 'N/A'}
+            {anime.rating?.toFixed(1) ?? 'N/A'}
           </Text>
         </View>
 

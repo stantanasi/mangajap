@@ -28,7 +28,7 @@ export interface IAnime {
   endDate: Date | null;
   seasonCount: number;
   episodeCount: number;
-  averageRating: number | null;
+  rating: number | null;
   userCount: number;
   favoritesCount: number;
   reviewCount: number;
@@ -87,7 +87,7 @@ export const AnimeSchema = new Schema<IAnime>({
 
     episodeCount: {},
 
-    averageRating: {},
+    rating: {},
 
     userCount: {},
 
