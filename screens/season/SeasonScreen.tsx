@@ -1,8 +1,8 @@
 import Image from '@/components/atoms/Image';
 import RefreshControl from '@/components/atoms/RefreshControl';
+import SectionHeader from '@/components/atoms/SectionHeader';
 import EpisodeCard from '@/components/molecules/EpisodeCard';
 import Header from '@/components/molecules/Header';
-import SectionHeader from '@/components/molecules/SectionHeader';
 import LoadingScreen from '@/components/organisms/LoadingScreen';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';

@@ -1,10 +1,10 @@
 import Divider from '@/components/atoms/Divider';
 import Image from '@/components/atoms/Image';
 import RefreshControl from '@/components/atoms/RefreshControl';
+import SectionHeader from '@/components/atoms/SectionHeader';
 import AnimeCard from '@/components/molecules/AnimeCard';
 import Header from '@/components/molecules/Header';
 import MangaCard from '@/components/molecules/MangaCard';
-import SectionHeader from '@/components/molecules/SectionHeader';
 import LoadingScreen from '@/components/organisms/LoadingScreen';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuthContext } from '@/contexts/AuthContext';
