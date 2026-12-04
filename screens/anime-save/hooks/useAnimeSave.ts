@@ -33,7 +33,7 @@ export const useAnimeSave = ({
   });
 
   const themes = useAppSelector((state) => {
-    return Genre.redux.selectors.select(state);
+    return Theme.redux.selectors.select(state);
   });
 
   useEffect(() => {
