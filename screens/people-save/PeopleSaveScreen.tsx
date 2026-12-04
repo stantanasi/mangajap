@@ -76,7 +76,8 @@ export default function PeopleSaveScreen(props: Props) {
 
       <ScrollView
         contentContainerStyle={{
-          paddingVertical: 16,
+          gap: 16,
+          padding: 16,
         }}
       >
         <ImageInput
@@ -86,21 +87,20 @@ export default function PeopleSaveScreen(props: Props) {
             ...prev,
             portrait: value,
           }))}
-          style={[styles.input, { marginTop: 0 }]}
-          inputStyle={{
+          imageStyle={{
             width: 150,
-            minHeight: 150 * 1 / 1,
+            aspectRatio: 1 / 1,
           }}
         />
 
         <TextInput
-          label="Nom *"
+          label="Nom"
+          required
           value={form.name}
           onChangeText={(text) => setForm((prev) => ({
             ...prev,
             name: text,
           }))}
-          style={styles.input}
         />
 
         <TextInput
@@ -111,7 +111,6 @@ export default function PeopleSaveScreen(props: Props) {
             biography: text,
           }))}
           multiline
-          style={styles.input}
         />
 
         <NumberInput
@@ -121,7 +120,6 @@ export default function PeopleSaveScreen(props: Props) {
             ...prev,
             height: value,
           }))}
-          style={styles.input}
         />
 
         <DateInput
@@ -131,7 +129,6 @@ export default function PeopleSaveScreen(props: Props) {
             ...prev,
             birthday: value,
           }))}
-          style={styles.input}
         />
 
         <DateInput
@@ -141,7 +138,6 @@ export default function PeopleSaveScreen(props: Props) {
             ...prev,
             deathday: value,
           }))}
-          style={styles.input}
         />
       </ScrollView>
 
@@ -183,9 +179,5 @@ export default function PeopleSaveScreen(props: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  input: {
-    marginHorizontal: 16,
-    marginTop: 16,
   },
 });

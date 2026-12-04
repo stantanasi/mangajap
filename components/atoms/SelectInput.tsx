@@ -1,121 +1,123 @@
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { useState } from 'react';
-import { FlatList, Modal, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import InputLabel from './InputLabel';
+import { FlatList, Pressable, StyleSheet, Text } from 'react-native';
+import Input, { InputProps } from './Input';
+import Modal from './Modal';
 
-type Props<T> = {
-  label?: string;
+type Props<T> = InputProps & {
   items: {
     value: T;
     label: string;
   }[];
   selectedValue: T | undefined;
-  onValueChange: (itemValue: T, itemIndex: number) => void;
-  style?: StyleProp<ViewStyle>;
+  onValueChange: (itemValue: T | undefined, itemIndex: number) => void;
 };
 
-export default function SelectInput<T extends string>({
-  label,
+export default function SelectInput<T extends string | number>({
   items,
   selectedValue,
   onValueChange,
-  style,
+  ...props
 }: Props<T>) {
   const [optionsVisible, setOptionsVisible] = useState(false);
 
-  items = [
-    { value: '' as T, label: 'Sélectionner' },
+  const allItems: { value: T | undefined; label: string; }[] = [
+    { value: undefined, label: 'Sélectionner' },
     ...items,
   ];
 
+  const selectedItem = items.find((item) => item.value === selectedValue);
+
   return (
-    <View style={[styles.container, style]}>
-      {label ? (
-        <InputLabel>
-          {label}
-        </InputLabel>
-      ) : null}
-
-      <Pressable
-        onPress={() => setOptionsVisible(true)}
-        style={[styles.input, {
-          alignItems: 'center',
-          flexDirection: 'row',
-        }]}
+    <Input
+      focused={optionsVisible}
+      {...props}
+      onPress={() => setOptionsVisible(true)}
+      inputStyle={{
+        alignItems: 'center',
+        flexDirection: 'row',
+      }}
+    >
+      <Text
+        numberOfLines={1}
+        style={[styles.value, !selectedItem && styles.placeholder]}
       >
-        <Text
-          style={{
-            flex: 1,
-          }}
-        >
-          {items.find((value) => value.value === selectedValue)?.label
-            ?? items[0]?.label}
-        </Text>
+        {selectedItem?.label ?? allItems[0].label}
+      </Text>
 
-        <MaterialIcons
-          name={!optionsVisible ? 'keyboard-arrow-down' : 'keyboard-arrow-up'}
-          color="#000"
-          size={18}
-        />
-      </Pressable>
+      <MaterialIcons
+        name={!optionsVisible ? 'keyboard-arrow-down' : 'keyboard-arrow-up'}
+        color="#6B7280"
+        size={20}
+      />
 
       <Modal
-        animationType="fade"
         onRequestClose={() => setOptionsVisible(false)}
-        transparent
         visible={optionsVisible}
       >
-        <Pressable
-          onPress={() => setOptionsVisible(false)}
-          style={{
-            alignItems: 'center',
-            backgroundColor: '#00000052',
-            flex: 1,
-            justifyContent: 'center',
-          }}
-        >
-          <Pressable
-            style={{
-              width: '90%',
-              backgroundColor: '#fff',
-              borderRadius: 4,
-              gap: 12,
-              maxHeight: '90%',
-            }}
-          >
-            <FlatList
-              data={items}
-              keyExtractor={(item) => item.value}
-              renderItem={({ item, index }) => (
+        <FlatList
+          data={allItems}
+          keyExtractor={(item) => `${item.value}`}
+          renderItem={({ item, index }) => {
+            const isSelected = item.value === selectedValue;
+
+            return (
+              <Pressable
+                onPress={() => {
+                  onValueChange(item.value, index);
+                  setOptionsVisible(false);
+                }}
+                style={[styles.item, isSelected && {
+                  backgroundColor: '#F9FAFB',
+                }]}
+              >
                 <Text
-                  onPress={() => {
-                    onValueChange(item.value, index);
-                    setOptionsVisible(false);
-                  }}
-                  style={styles.item}
+                  style={[
+                    styles.itemText,
+                    item.value === undefined && styles.placeholder,
+                    isSelected && {
+                      fontWeight: '600',
+                    },
+                  ]}
                 >
                   {item.label}
                 </Text>
-              )}
-            />
-          </Pressable>
-        </Pressable>
+
+                {isSelected && item.value !== undefined ? (
+                  <MaterialIcons
+                    name="check"
+                    size={18}
+                    color="#d40e0e"
+                  />
+                ) : null}
+              </Pressable>
+            );
+          }}
+        />
       </Modal>
-    </View>
+    </Input>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {},
-  input: {
-    borderColor: '#ccc',
-    borderRadius: 4,
-    borderWidth: 1,
-    paddingHorizontal: 6,
-    paddingVertical: 8,
+  value: {
+    color: '#111827',
+    flex: 1,
+    fontSize: 15,
+  },
+  placeholder: {
+    color: '#9CA3AF',
   },
   item: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingVertical: 13,
+  },
+  itemText: {
+    color: '#111827',
+    flex: 1,
+    fontSize: 15,
   },
 });

@@ -80,7 +80,8 @@ export default function ChapterSaveScreen(props: Props) {
 
       <ScrollView
         contentContainerStyle={{
-          paddingVertical: 16,
+          gap: 16,
+          padding: 16,
         }}
       >
         <ImageInput
@@ -90,21 +91,20 @@ export default function ChapterSaveScreen(props: Props) {
             ...prev,
             cover: value,
           }))}
-          style={[styles.input, { marginTop: 0 }]}
-          inputStyle={{
+          imageStyle={{
             width: 150,
-            minHeight: 150 * 3 / 2,
+            aspectRatio: 2 / 3,
           }}
         />
 
         <NumberInput
-          label="Numéro *"
+          label="Numéro"
+          required
           value={form.number}
           onValueChange={(value) => setForm((prev) => ({
             ...prev,
             number: value,
           }))}
-          style={styles.input}
         />
 
         <TextInput
@@ -114,7 +114,6 @@ export default function ChapterSaveScreen(props: Props) {
             ...prev,
             title: text,
           }))}
-          style={styles.input}
         />
 
         <TextInput
@@ -125,7 +124,6 @@ export default function ChapterSaveScreen(props: Props) {
             overview: text,
           }))}
           multiline
-          style={styles.input}
         />
 
         <DateInput
@@ -135,7 +133,6 @@ export default function ChapterSaveScreen(props: Props) {
             ...prev,
             publishedDate: value,
           }))}
-          style={styles.input}
         />
 
         <SelectInput
@@ -149,7 +146,6 @@ export default function ChapterSaveScreen(props: Props) {
             ...prev,
             volume: new Volume({ id: value }),
           }))}
-          style={styles.input}
         />
       </ScrollView>
 
@@ -191,9 +187,5 @@ export default function ChapterSaveScreen(props: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  input: {
-    marginHorizontal: 16,
-    marginTop: 16,
   },
 });

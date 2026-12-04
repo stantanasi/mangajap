@@ -1,57 +1,73 @@
+import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { useState } from 'react';
-import { StyleProp, StyleSheet, Text, TextInputProps, TextInput as TextInputRN, View, ViewStyle } from 'react-native';
-import InputLabel from './InputLabel';
+import { StyleSheet, TextInputProps, TextInput as TextInputRN } from 'react-native';
+import Input, { InputProps } from './Input';
 
-type Props = TextInputProps & {
-  label?: string;
-  error?: string;
-  style?: StyleProp<ViewStyle>;
-};
+type Props = InputProps & TextInputProps;
 
-export default function TextInput({ label, error, style, ...props }: Props) {
+export default function TextInput({
+  label,
+  error,
+  required,
+  disabled,
+  style,
+  ...props
+}: Props) {
   const [height, setHeight] = useState(0);
+  const [isFocused, setIsFocused] = useState(false);
+  const [hidePassword, setHidePassword] = useState(true);
+
+  const isPassword = props.textContentType === 'password' || props.textContentType === 'newPassword';
 
   return (
-    <View style={[styles.container, style]}>
-      {label ? (
-        <InputLabel>
-          {label}
-        </InputLabel>
-      ) : null}
-
+    <Input
+      label={label}
+      required={required}
+      disabled={disabled || props.editable === false}
+      error={error}
+      helper={props.maxLength !== undefined ? `${props.value?.length ?? 0}/${props.maxLength}` : undefined}
+      focused={isFocused}
+      style={[styles.container, style]}
+    >
       <TextInputRN
-        placeholderTextColor="#666"
+        placeholderTextColor="#9CA3AF"
         {...props}
+        secureTextEntry={isPassword && hidePassword}
+        onFocus={(e) => {
+          setIsFocused(true);
+          props.onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setIsFocused(false);
+          props.onBlur?.(e);
+        }}
         onContentSizeChange={(event) => setHeight(event.nativeEvent.contentSize.height)}
-        style={[
-          styles.input,
-          { textAlign: props.textAlign },
-          { minHeight: Math.max(35, height + styles.input.borderWidth * 2) },
-        ]}
+        style={[styles.input, props.multiline && {
+          minHeight: Math.max(88, height),
+        }]}
       />
 
-      {error ? (
-        <Text
+      {isPassword ? (
+        <MaterialIcons
+          name={hidePassword ? 'visibility' : 'visibility-off'}
+          size={20}
+          color="#6B7280"
+          onPress={() => setHidePassword((prev) => !prev)}
           style={{
-            color: '#f00',
-            fontSize: 10,
-            fontStyle: 'italic',
+            marginLeft: 8,
           }}
-        >
-          {error}
-        </Text>
+        />
       ) : null}
-    </View>
+    </Input>
   );
 }
 
 const styles = StyleSheet.create({
   container: {},
   input: {
-    borderColor: '#ccc',
-    borderRadius: 4,
-    borderWidth: 1,
-    paddingHorizontal: 6,
-    paddingVertical: 8,
+    color: '#111827',
+    flex: 1,
+    fontSize: 15,
+    paddingVertical: 10,
   },
 });

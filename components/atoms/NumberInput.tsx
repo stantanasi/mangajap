@@ -1,23 +1,18 @@
-import { useEffect, useState } from 'react';
-import { StyleProp, StyleSheet, TextInputProps, ViewStyle } from 'react-native';
+import { ComponentProps, useEffect, useState } from 'react';
 import TextInput from './TextInput';
 
-type Props = Omit<TextInputProps, 'value' | 'onChangeText'> & {
-  label?: string;
+type Props = Omit<ComponentProps<typeof TextInput>, 'value' | 'onChangeText'> & {
   value?: number;
   onValueChange?: (value: number) => void;
   decimal?: boolean;
   negative?: boolean;
-  style?: StyleProp<ViewStyle>;
 };
 
 export default function NumberInput({
-  label,
   value,
-  onValueChange = () => { },
+  onValueChange,
   decimal = true,
   negative = true,
-  style,
   ...props
 }: Props) {
   const [text, setText] = useState(value?.toString() ?? '');
@@ -30,7 +25,6 @@ export default function NumberInput({
 
   return (
     <TextInput
-      label={label}
       {...props}
       inputMode="numeric"
       value={text}
@@ -48,15 +42,10 @@ export default function NumberInput({
 
           const value = +text;
           if (!isNaN(value)) {
-            onValueChange(value);
+            onValueChange?.(value);
           }
         }
       }}
-      style={[styles.input, style]}
     />
   );
 }
-
-const styles = StyleSheet.create({
-  input: {},
-});
