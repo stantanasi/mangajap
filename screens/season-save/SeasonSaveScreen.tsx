@@ -76,7 +76,8 @@ export default function SeasonSaveScreen(props: Props) {
 
       <ScrollView
         contentContainerStyle={{
-          paddingVertical: 16,
+          gap: 16,
+          padding: 16,
         }}
       >
         <ImageInput
@@ -86,21 +87,20 @@ export default function SeasonSaveScreen(props: Props) {
             ...prev,
             poster: value,
           }))}
-          style={[styles.input, { marginTop: 0 }]}
-          inputStyle={{
+          imageStyle={{
             width: 150,
-            minHeight: 150 * 3 / 2,
+            aspectRatio: 2 / 3,
           }}
         />
 
         <NumberInput
-          label="Numéro *"
+          label="Numéro"
+          required
           value={form.number}
           onValueChange={(value) => setForm((prev) => ({
             ...prev,
             number: value,
           }))}
-          style={styles.input}
         />
 
         <TextInput
@@ -110,7 +110,6 @@ export default function SeasonSaveScreen(props: Props) {
             ...prev,
             title: text,
           }))}
-          style={styles.input}
         />
 
         <TextInput
@@ -121,7 +120,6 @@ export default function SeasonSaveScreen(props: Props) {
             overview: text,
           }))}
           multiline
-          style={styles.input}
         />
       </ScrollView>
 
@@ -163,9 +161,5 @@ export default function SeasonSaveScreen(props: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  input: {
-    marginHorizontal: 16,
-    marginTop: 16,
   },
 });

@@ -80,7 +80,8 @@ export default function EpisodeSaveScreen(props: Props) {
 
       <ScrollView
         contentContainerStyle={{
-          paddingVertical: 16,
+          gap: 16,
+          padding: 16,
         }}
       >
         <ImageInput
@@ -90,15 +91,14 @@ export default function EpisodeSaveScreen(props: Props) {
             ...prev,
             poster: value,
           }))}
-          style={[styles.input, { marginTop: 0 }]}
-          inputStyle={{
-            width: 150,
-            minHeight: 150 * 3 / 2,
+          imageStyle={{
+            aspectRatio: 16 / 9,
           }}
         />
 
         <SelectInput
-          label="Saison *"
+          label="Saison"
+          required
           items={seasons?.map((season) => ({
             value: season.id,
             label: `Saison ${season.number}`,
@@ -108,17 +108,16 @@ export default function EpisodeSaveScreen(props: Props) {
             ...prev,
             season: new Season({ id: value }),
           }))}
-          style={styles.input}
         />
 
         <NumberInput
-          label="Numéro *"
+          label="Numéro"
+          required
           value={form.number}
           onValueChange={(value) => setForm((prev) => ({
             ...prev,
             number: value,
           }))}
-          style={styles.input}
         />
 
         <TextInput
@@ -128,7 +127,6 @@ export default function EpisodeSaveScreen(props: Props) {
             ...prev,
             title: text,
           }))}
-          style={styles.input}
         />
 
         <TextInput
@@ -139,7 +137,6 @@ export default function EpisodeSaveScreen(props: Props) {
             overview: text,
           }))}
           multiline
-          style={styles.input}
         />
 
         <DateInput
@@ -149,7 +146,6 @@ export default function EpisodeSaveScreen(props: Props) {
             ...prev,
             airDate: value,
           }))}
-          style={styles.input}
         />
       </ScrollView>
 
@@ -191,9 +187,5 @@ export default function EpisodeSaveScreen(props: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  input: {
-    marginHorizontal: 16,
-    marginTop: 16,
   },
 });

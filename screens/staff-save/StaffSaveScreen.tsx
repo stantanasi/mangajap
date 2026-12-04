@@ -1,4 +1,4 @@
-import InputLabel from '@/components/atoms/InputLabel';
+import ImageInput from '@/components/atoms/ImageInput';
 import RefreshControl from '@/components/atoms/RefreshControl';
 import SelectInput from '@/components/atoms/SelectInput';
 import Header from '@/components/molecules/Header';
@@ -11,7 +11,7 @@ import notify from '@/utils/notify';
 import { Object } from '@stantanasi/jsonapi-client';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useStaffSave } from './hooks/useStaffSave';
 import SelectPeopleModal from './modals/SelectPeopleModal';
@@ -80,61 +80,25 @@ export default function StaffSaveScreen(props: Props) {
 
       <ScrollView
         contentContainerStyle={{
-          paddingVertical: 16,
+          gap: 16,
+          padding: 16,
         }}
       >
-        <View style={[styles.input, { marginTop: 0 }]}>
-          <InputLabel>
-            Personnalité *
-          </InputLabel>
-
-          <Pressable
-            onPress={() => setIsModalVisible(true)}
-            style={{
-              alignItems: 'center',
-              borderColor: '#ccc',
-              borderRadius: 4,
-              borderWidth: 1,
-              flexDirection: 'row',
-              gap: 12,
-              overflow: 'hidden',
-            }}
-          >
-            {!form.people ? (
-              <View style={{ width: 100, aspectRatio: 1 / 1, backgroundColor: '#ccc' }} />
-            ) : (
-              <>
-                <Image
-                  source={{ uri: form.people.portrait ?? undefined }}
-                  style={{
-                    width: 100,
-                    aspectRatio: 1 / 1,
-                    backgroundColor: '#ccc',
-                  }}
-                />
-
-                <Text>
-                  {form.people.name}
-                </Text>
-              </>
-            )}
-          </Pressable>
-
-          <SelectPeopleModal
-            onSelect={(people) => {
-              setForm((prev) => ({
-                ...prev,
-                people: people,
-              }));
-              setIsModalVisible(false);
-            }}
-            onRequestClose={() => setIsModalVisible(false)}
-            visible={isModalVisible}
-          />
-        </View>
+        <ImageInput
+          label="Personnalité"
+          required
+          value={form.people?.portrait}
+          placeholder='Sélectionner une personnalité'
+          onPress={() => setIsModalVisible(true)}
+          imageStyle={{
+            width: 100,
+            aspectRatio: 1 / 1,
+          }}
+        />
 
         <SelectInput
-          label="Role *"
+          label="Role"
+          required
           items={StaffRole.entries().map(([key, value]) => ({
             value: key,
             label: value,
@@ -144,9 +108,20 @@ export default function StaffSaveScreen(props: Props) {
             ...prev,
             role: value,
           }))}
-          style={styles.input}
         />
       </ScrollView>
+
+      <SelectPeopleModal
+        onSelect={(people) => {
+          setForm((prev) => ({
+            ...prev,
+            people: people,
+          }));
+          setIsModalVisible(false);
+        }}
+        onRequestClose={() => setIsModalVisible(false)}
+        visible={isModalVisible}
+      />
 
       <Modal
         animationType="fade"
@@ -186,9 +161,5 @@ export default function StaffSaveScreen(props: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  input: {
-    marginHorizontal: 16,
-    marginTop: 16,
   },
 });

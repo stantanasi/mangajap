@@ -1,5 +1,7 @@
 import ImageInput from '@/components/atoms/ImageInput';
+import MultiSelectInput from '@/components/atoms/MultiSelectInput';
 import RefreshControl from '@/components/atoms/RefreshControl';
+import SectionHeader from '@/components/atoms/SectionHeader';
 import SelectInput from '@/components/atoms/SelectInput';
 import TextInput from '@/components/atoms/TextInput';
 import Header from '@/components/molecules/Header';
@@ -10,10 +12,9 @@ import { AnimeStatus, AnimeType, IAnime } from '@/models/anime.model';
 import { useAppDispatch } from '@/redux/store';
 import notify from '@/utils/notify';
 import { Object } from '@stantanasi/jsonapi-client';
-import Checkbox from 'expo-checkbox';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAnimeSave } from './hooks/useAnimeSave';
 
@@ -76,7 +77,8 @@ export default function AnimeSaveScreen(props: Props) {
 
       <ScrollView
         contentContainerStyle={{
-          paddingVertical: 16,
+          gap: 16,
+          padding: 16,
         }}
       >
         <ImageInput
@@ -86,36 +88,36 @@ export default function AnimeSaveScreen(props: Props) {
             ...prev,
             poster: value,
           }))}
-          style={[styles.input, { marginTop: 0 }]}
-          inputStyle={{
+          imageStyle={{
             width: 150,
-            minHeight: 150 * 3 / 2,
+            aspectRatio: 2 / 3,
           }}
         />
 
         <TextInput
-          label="Titre *"
+          label="Titre"
+          required
           value={form.title}
           onChangeText={(text) => setForm((prev) => ({
             ...prev,
             title: text,
           }))}
-          style={styles.input}
         />
 
         <TextInput
-          label="Synopsis *"
+          label="Synopsis"
+          required
           value={form.overview}
           onChangeText={(text) => setForm((prev) => ({
             ...prev,
             overview: text,
           }))}
           multiline
-          style={styles.input}
         />
 
         <SelectInput
-          label="Type d'animé *"
+          label="Type d'animé"
+          required
           items={AnimeType.entries().map(([key, value]) => ({
             value: key,
             label: value,
@@ -125,11 +127,11 @@ export default function AnimeSaveScreen(props: Props) {
             ...prev,
             animeType: value,
           }))}
-          style={styles.input}
         />
 
         <SelectInput
-          label="Status *"
+          label="Status"
+          required
           items={AnimeStatus.entries().map(([key, value]) => ({
             value: key,
             label: value,
@@ -140,114 +142,40 @@ export default function AnimeSaveScreen(props: Props) {
             status: value,
             inProduction: value !== 'finished',
           }))}
-          style={styles.input}
         />
 
-        <Text style={styles.sectionTitle}>
-          Genres
-        </Text>
+        <MultiSelectInput
+          label="Genres"
+          items={genres.map((genre) => ({
+            value: genre.id,
+            label: genre.name,
+          }))}
+          selectedValues={form.genres?.map((genre) => genre.id) ?? []}
+          onValuesChange={(values) => setForm((prev) => ({
+            ...prev,
+            genres: genres.filter((genre) => values.includes(genre.id)),
+          }))}
+        />
 
-        <View
+        <MultiSelectInput
+          label="Thèmes"
+          items={themes.map((theme) => ({
+            value: theme.id,
+            label: theme.name,
+          }))}
+          selectedValues={form.themes?.map((theme) => theme.id) ?? []}
+          onValuesChange={(values) => setForm((prev) => ({
+            ...prev,
+            themes: themes.filter((theme) => values.includes(theme.id)),
+          }))}
+        />
+
+        <SectionHeader
+          title="Identifiants externes"
           style={{
-            gap: 4,
-            marginTop: 16,
+            marginTop: 8,
           }}
-        >
-          {genres.map((genre) => {
-            const isSelected = form.genres?.some((g) => g.id === genre.id) ?? false;
-
-            return (
-              <Pressable
-                key={genre.id}
-                onPress={() => setForm((prev) => ({
-                  ...prev,
-                  genres: !isSelected
-                    ? [...(prev?.genres ?? [])].concat(genre)
-                    : [...(prev?.genres ?? [])].filter((g) => g.id !== genre.id),
-                }))}
-                style={[styles.input, {
-                  borderColor: '#ccc',
-                  borderRadius: 4,
-                  borderWidth: 1,
-                  flexDirection: 'row',
-                  gap: 10,
-                  marginTop: 0,
-                  paddingHorizontal: 6,
-                  paddingVertical: 8,
-                }]}
-              >
-                <Checkbox
-                  value={isSelected}
-                  onValueChange={(value) => setForm((prev) => ({
-                    ...prev,
-                    genres: value
-                      ? [...(prev?.genres ?? [])].concat(genre)
-                      : [...(prev?.genres ?? [])].filter((g) => g.id !== genre.id),
-                  }))}
-                  color="#000"
-                />
-                <Text>
-                  {genre.name}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-
-        <Text style={styles.sectionTitle}>
-          Thèmes
-        </Text>
-
-        <View
-          style={{
-            gap: 4,
-            marginTop: 16,
-          }}
-        >
-          {themes.map((theme) => {
-            const isSelected = form.themes?.some((t) => t.id === theme.id) ?? false;
-
-            return (
-              <Pressable
-                key={theme.id}
-                onPress={() => setForm((prev) => ({
-                  ...prev,
-                  themes: !isSelected
-                    ? [...(prev?.themes ?? [])].concat(theme)
-                    : [...(prev?.themes ?? [])].filter((t) => t.id !== theme.id),
-                }))}
-                style={[styles.input, {
-                  borderColor: '#ccc',
-                  borderRadius: 4,
-                  borderWidth: 1,
-                  flexDirection: 'row',
-                  gap: 10,
-                  marginTop: 0,
-                  paddingHorizontal: 6,
-                  paddingVertical: 8,
-                }]}
-              >
-                <Checkbox
-                  value={isSelected}
-                  onValueChange={(value) => setForm((prev) => ({
-                    ...prev,
-                    themes: value
-                      ? [...(prev?.themes ?? [])].concat(theme)
-                      : [...(prev?.themes ?? [])].filter((t) => t.id !== theme.id),
-                  }))}
-                  color="#000"
-                />
-                <Text>
-                  {theme.name}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-
-        <Text style={styles.sectionTitle}>
-          Identifiants externes
-        </Text>
+        />
 
         <TextInput
           label="TheMovieDB"
@@ -259,7 +187,6 @@ export default function AnimeSaveScreen(props: Props) {
               themoviedb: text,
             },
           }))}
-          style={styles.input}
         />
       </ScrollView>
 
@@ -301,15 +228,5 @@ export default function AnimeSaveScreen(props: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  input: {
-    marginHorizontal: 16,
-    marginTop: 16,
-  },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginHorizontal: 16,
-    marginTop: 20,
   },
 });
