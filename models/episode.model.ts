@@ -10,7 +10,7 @@ export interface IEpisode {
   number: number;
   title: string;
   overview: string;
-  airDate: Date;
+  airDate: Date | null;
   runtime: number;
   episodeType: '' | 'oav';
   poster: string | null;

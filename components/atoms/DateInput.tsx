@@ -5,8 +5,8 @@ import DateTimePicker from './DateTimePicker';
 import Input, { InputProps } from './Input';
 
 type Props = InputProps & {
-  value: Date | undefined;
-  onValueChange: (value: Date | undefined) => void;
+  value: Date | null | undefined;
+  onValueChange: (value: Date | null) => void;
 };
 
 export default function DateInput({
@@ -24,18 +24,27 @@ export default function DateInput({
       inputStyle={{
         alignItems: 'center',
         flexDirection: 'row',
+        gap: 8,
       }}
     >
       <Text style={[styles.text, !value && styles.placeholder]}>
         {value?.toLocaleDateString() ?? 'jj/mm/aaaa'}
       </Text>
 
+      {value && !props.disabled ? (
+        <MaterialIcons
+          name="close"
+          size={18}
+          color="#6B7280"
+          onPress={() => onValueChange(null)}
+        />
+      ) : null}
+
       <MaterialIcons
         name="calendar-today"
         size={18}
         color="#6B7280"
       />
-
 
       <DateTimePicker
         value={value ?? new Date()}
