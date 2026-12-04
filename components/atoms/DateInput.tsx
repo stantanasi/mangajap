@@ -1,52 +1,59 @@
+import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { useState } from 'react';
-import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import DateTimePicker from './DateTimePicker';
-import InputLabel from './InputLabel';
+import Input, { InputProps } from './Input';
 
-type Props = {
-  label?: string;
+type Props = InputProps & {
   value: Date | undefined;
   onValueChange: (value: Date | undefined) => void;
-  style?: StyleProp<ViewStyle>;
 };
 
-export default function DateInput({ label, value, onValueChange, style }: Props) {
+export default function DateInput({
+  value,
+  onValueChange,
+  ...props
+}: Props) {
   const [visiblePicker, setVisiblePicker] = useState(false);
 
   return (
-    <View style={[styles.container, style]}>
-      {label ? (
-        <InputLabel>
-          {label}
-        </InputLabel>
-      ) : null}
-
-      <Text
-        onPress={() => setVisiblePicker(true)}
-        style={[styles.input, !value ? {
-          color: '#666',
-        } : {}]}
-      >
+    <Input
+      focused={visiblePicker}
+      {...props}
+      onPress={() => setVisiblePicker(true)}
+      inputStyle={{
+        alignItems: 'center',
+        flexDirection: 'row',
+      }}
+    >
+      <Text style={[styles.text, !value && styles.placeholder]}>
         {value?.toLocaleDateString() ?? 'jj/mm/aaaa'}
       </Text>
 
+      <MaterialIcons
+        name="calendar-today"
+        size={18}
+        color="#6B7280"
+      />
+
+
       <DateTimePicker
         value={value ?? new Date()}
-        onValueChange={(value) => onValueChange(value)}
+        onValueChange={(newValue) => onValueChange(newValue)}
         onRequestClose={() => setVisiblePicker(false)}
         visible={visiblePicker}
       />
-    </View>
+    </Input>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {},
-  input: {
-    borderColor: '#ccc',
-    borderRadius: 4,
-    borderWidth: 1,
-    paddingHorizontal: 6,
-    paddingVertical: 8,
+  text: {
+    color: '#111827',
+    flex: 1,
+    fontSize: 15,
+  },
+  placeholder: {
+    color: '#9CA3AF',
   },
 });

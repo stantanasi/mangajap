@@ -3,9 +3,10 @@ import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-n
 
 export type InputProps = {
   label?: string;
-  error?: string;
   required?: boolean;
   disabled?: boolean;
+  error?: string;
+  helper?: string;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -18,9 +19,10 @@ type Props = PropsWithChildren<InputProps & {
 
 export default function Input({
   label,
-  error,
   required,
   disabled,
+  error,
+  helper,
   focused,
   onPress,
   noWrapper,
@@ -56,10 +58,18 @@ export default function Input({
         </Pressable>
       )}
 
-      {error ? (
-        <Text style={styles.error}>
-          {error}
-        </Text>
+      {error || helper ? (
+        <View style={styles.footer}>
+          <Text style={styles.error}>
+            {error ?? ''}
+          </Text>
+
+          {helper ? (
+            <Text style={styles.helper}>
+              {helper}
+            </Text>
+          ) : null}
+        </View>
       ) : null}
     </View>
   );
@@ -85,9 +95,19 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: 12,
   },
+  footer: {
+    flexDirection: 'row',
+    gap: 8,
+    justifyContent: 'space-between',
+  },
   error: {
     color: '#d40e0e',
+    flex: 1,
     fontSize: 12,
     fontWeight: '500',
+  },
+  helper: {
+    color: '#9CA3AF',
+    fontSize: 12,
   },
 });
