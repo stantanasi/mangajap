@@ -1,17 +1,19 @@
+import DateInput from '@/components/atoms/DateInput';
+import ImageInput from '@/components/atoms/ImageInput';
 import RefreshControl from '@/components/atoms/RefreshControl';
+import SelectInput from '@/components/atoms/SelectInput';
+import TextInput from '@/components/atoms/TextInput';
 import Header from '@/components/molecules/Header';
 import LoadingScreen from '@/components/organisms/LoadingScreen';
 import { useAppContext } from '@/contexts/AppContext';
 import { User } from '@/models';
-import { IUser } from '@/models/user.model';
+import { IUser, UserGender } from '@/models/user.model';
 import { useAppDispatch } from '@/redux/store';
 import notify from '@/utils/notify';
-import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { Object } from '@stantanasi/jsonapi-client';
-import { launchImageLibraryAsync } from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useProfileEdit } from './hooks/useProfileEdit';
 
@@ -74,107 +76,91 @@ export default function ProfileEditScreen() {
               save()
                 .catch((err) => notify.error('profile_edit', err))
                 .finally(() => setIsUpdating(false));
-            }
+            },
           },
         ] : []}
       />
 
       <ScrollView
+        showsVerticalScrollIndicator={false}
         contentContainerStyle={{
-          paddingVertical: 16,
+          gap: 16,
+          padding: 16,
         }}
       >
-        <Pressable
-          onPress={() => {
-            launchImageLibraryAsync({
-              mediaTypes: 'images',
-              allowsEditing: true,
-              aspect: [1, 1],
-              base64: true,
-              quality: 1,
-            })
-              .then((result) => {
-                const asset = result.assets?.[0];
-                if (result.canceled || !asset?.base64) return;
-
-                const mimeType = asset.mimeType ?? 'image/jpeg';
-                const base64 = `data:${mimeType};base64,${asset.base64}`;
-
-                setForm((prev) => ({
-                  ...prev,
-                  avatar: base64,
-                }));
-              })
-              .catch((err) => notify.error('image_upload', err));
+        <ImageInput
+          label="Avatar"
+          value={form.avatar}
+          onValueChange={(value) => setForm((prev) => ({
+            ...prev,
+            avatar: value,
+          }))}
+          autoHeight={false}
+          inputStyle={{
+            borderRadius: 999,
           }}
-          style={{
-            alignSelf: 'center',
-            marginBottom: 16,
-            marginHorizontal: 16,
+          imageStyle={{
+            width: 104,
+            aspectRatio: 1 / 1,
           }}
-        >
-          <Image
-            source={{ uri: form.avatar ?? undefined }}
-            style={styles.avatar}
-          />
+        />
 
-          <MaterialIcons
-            name="edit"
-            size={18}
-            color="#fff"
-            style={{
-              position: 'absolute',
-              bottom: 0,
-              right: 0,
-              backgroundColor: '#000',
-              borderRadius: 4,
-              padding: 4,
-            }}
-          />
-        </Pressable>
+        <TextInput
+          label="Pseudo"
+          required
+          value={form.pseudo}
+          onChangeText={(text) => setForm((prev) => ({
+            ...prev,
+            pseudo: text,
+          }))}
+          placeholder="Votre pseudo"
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
 
-        <View style={styles.row}>
-          <Text style={styles.label}>
-            Pseudo
-          </Text>
+        <TextInput
+          label="Nom"
+          value={form.name}
+          onChangeText={(text) => setForm((prev) => ({
+            ...prev,
+            name: text,
+          }))}
+          placeholder="Votre nom affiché"
+          autoCapitalize="words"
+        />
 
-          <TextInput
-            value={form.pseudo}
-            onChangeText={(text) => setForm((prev) => ({ ...prev, pseudo: text }))}
-            placeholder="Votre pseudo"
-            placeholderTextColor="#666"
-            style={styles.input}
-          />
-        </View>
+        <TextInput
+          label="Bio"
+          value={form.bio}
+          onChangeText={(text) => setForm((prev) => ({
+            ...prev,
+            bio: text,
+          }))}
+          placeholder="Parlez un peu de vos animés et mangas préférés..."
+          multiline
+          maxLength={160}
+        />
 
-        <View style={styles.row}>
-          <Text style={styles.label}>
-            Nom
-          </Text>
-
-          <TextInput
-            value={form.name}
-            onChangeText={(text) => setForm((prev) => ({ ...prev, name: text }))}
-            placeholder="Votre nom"
-            placeholderTextColor="#666"
-            style={styles.input}
-          />
-        </View>
-
-        <View style={styles.row}>
-          <Text style={styles.label}>
-            Bio
-          </Text>
-
-          <TextInput
-            value={form.bio}
-            onChangeText={(text) => setForm((prev) => ({ ...prev, bio: text }))}
-            placeholder="Votre bio"
-            placeholderTextColor="#666"
-            multiline
-            style={styles.input}
-          />
-        </View>
+        <SelectInput
+          label="Genre"
+          items={UserGender.entries().map(([key, value]) => ({
+            value: key,
+            label: value,
+          }))}
+          selectedValue={form.gender ?? undefined}
+          onValueChange={(value) => setForm((prev) => ({
+            ...prev,
+            gender: value,
+          }))}
+        />
+        <DateInput
+          label="Date de naissance"
+          value={form.birthday}
+          onValueChange={(value) => setForm((prev) => ({
+            ...prev,
+            birthday: value,
+          }))}
+        />
       </ScrollView>
 
       <Modal
@@ -215,27 +201,5 @@ export default function ProfileEditScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  avatar: {
-    width: 100,
-    aspectRatio: 1 / 1,
-    backgroundColor: '#ccc',
-    borderRadius: 360,
-  },
-  row: {
-    alignItems: 'flex-start',
-    borderBottomColor: '#ccc',
-    borderBottomWidth: 1,
-    flexDirection: 'row',
-    marginHorizontal: 16,
-    paddingVertical: 16,
-  },
-  label: {
-    width: 100,
-    fontWeight: 'bold',
-  },
-  input: {
-    flex: 1,
-    padding: 0,
   },
 });
